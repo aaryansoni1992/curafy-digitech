@@ -10,70 +10,57 @@
   <link rel="icon" type="image/png" href="assets/images/favicon.png?v=3">
   <link rel="apple-touch-icon" href="assets/images/curafy-logo-mark.png?v=3">
 
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-MVQDXCQV');</script>
-  <!-- End Google Tag Manager -->
+  <!-- Preconnect to Google Fonts for ultra-fast font loading -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Space+Grotesk:wght@400;500;600;700&display=swap">
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            curafy: {
-              canvas: '#FFFFFF',
-              surface: '#F8FAFC',
-              elevated: '#F1F5F9',
-              card: '#FFFFFF',
-              border: '#E2E8F0',
-              blue: '#2563EB',
-              royal: '#1D4ED8',
-              navy: '#0F172A',
-              accent: '#3B82F6',
-              sky: '#0284C7',
-              cyan: '#06B6D4',
-              slate: '#475569',
-              text: '#0F172A'
-            }
-          },
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            heading: ['"Space Grotesk"', 'sans-serif']
-          }
-        }
-      }
-    }
-  </script>
-
-  <!-- Lucide Icons CDN -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Precompiled Minified Tailwind CSS (Instant Non-Blocking Rendering) -->
+  <link rel="stylesheet" href="assets/css/tailwind.min.css">
 
   <!-- Custom Styles: Clean White Background + Corporate Blue Typography -->
   <link rel="stylesheet" href="assets/css/styles.css">
 
-  <!-- Meta Pixel Code -->
+  <!-- Lucide Icons CDN (Deferred) -->
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+
+  <!-- Deferred Google Tag Manager & Meta Pixel (High Performance Idle Loading) -->
   <script>
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '1101242505834988');
-    fbq('track', 'PageView');
+    function loadAnalytics() {
+      if (window._analyticsLoaded) return;
+      window._analyticsLoaded = true;
+
+      // Google Tag Manager
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-MVQDXCQV');
+
+      // Meta Pixel Code
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '1101242505834988');
+      fbq('track', 'PageView');
+    }
+
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(loadAnalytics, { timeout: 2500 });
+    } else {
+      window.addEventListener('load', function() {
+        setTimeout(loadAnalytics, 1500);
+      });
+    }
   </script>
-  <noscript><img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=1101242505834988&ev=PageView&noscript=1"
-  /></noscript>
-  <!-- End Meta Pixel Code -->
+  <noscript>
+    <img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1101242505834988&ev=PageView&noscript=1"/>
+  </noscript>
 </head>
 
 <body class="bg-white text-slate-700 antialiased selection:bg-blue-600 selection:text-white bg-grid-pattern relative">
@@ -100,8 +87,8 @@
       <div class="flex items-center justify-between gap-4">
         
         <!-- Authentic Curafy Digitech Logo -->
-        <a href="index.html" class="flex items-center shrink-0 mr-4 lg:mr-8 group focus:outline-none">
-          <img src="assets/images/logo.png?v=3" alt="Curafy Digitech Logo" class="h-12 sm:h-[52px] md:h-14 lg:h-[60px] w-auto transition-transform duration-300 group-hover:scale-[1.02]">
+        <a href="index.html" class="flex items-center shrink-0 mr-4 lg:mr-8 group focus:outline-none" aria-label="Curafy Digitech Home">
+          <img src="assets/images/logo.png?v=4" alt="Curafy Digitech Logo" width="160" height="60" fetchpriority="high" class="h-12 sm:h-[52px] md:h-14 lg:h-[60px] w-auto transition-transform duration-300 group-hover:scale-[1.02]">
         </a>
 
         <!-- Desktop Navigation Links -->
@@ -186,11 +173,11 @@
     <!-- ========================================================
          2. HERO SECTION
          ======================================================== -->
-    <section class="relative pt-6 pb-14 md:pt-14 md:pb-24 overflow-hidden border-b border-slate-200 bg-cover bg-center bg-no-repeat" style="background-image: url('assets/images/hero-handshake-bg.jpg');">
+    <section class="relative pt-6 pb-14 md:pt-14 md:pb-24 overflow-hidden border-b border-slate-200">
       
       <!-- Vivid Background Image: Business Handshake & City Architecture (User Uploaded) -->
       <div class="absolute inset-0 pointer-events-none z-0">
-        <img src="assets/images/hero-handshake-bg.jpg" alt="Curafy Business Partnership & Growth" class="w-full h-full object-cover object-center">
+        <img src="assets/images/hero-handshake-bg.jpg" alt="Curafy Business Partnership & Growth" width="1024" height="482" fetchpriority="high" decoding="async" class="w-full h-full object-cover object-center">
         <!-- Subtle Gentle Overlay: Soft readability on left text while keeping handshake & city in center/right 100% clear -->
         <div class="absolute inset-0 bg-gradient-to-r from-white/80 via-white/35 to-transparent"></div>
         <div class="absolute inset-0 bg-gradient-to-t from-white/60 via-transparent to-white/40"></div>
@@ -1096,26 +1083,26 @@
 
                 <!-- Full Name -->
                 <div>
-                  <label class="block font-semibold text-slate-700 mb-1">Your Full Name *</label>
-                  <input type="text" name="name" autocomplete="name" required placeholder="e.g. Vikram Sharma" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400">
+                  <label for="lead-name" class="block font-semibold text-slate-700 mb-1">Your Full Name *</label>
+                  <input type="text" id="lead-name" name="name" autocomplete="name" required placeholder="e.g. Vikram Sharma" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-500">
                 </div>
 
                 <!-- Phone & Email Grid -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
-                    <label class="block font-semibold text-slate-700 mb-1">Phone / WhatsApp *</label>
-                    <input type="tel" name="phone" inputmode="tel" autocomplete="tel" required placeholder="+91 98765 43210" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400">
+                    <label for="lead-phone" class="block font-semibold text-slate-700 mb-1">Phone / WhatsApp *</label>
+                    <input type="tel" id="lead-phone" name="phone" inputmode="tel" autocomplete="tel" required placeholder="+91 98765 43210" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-500">
                   </div>
                   <div>
-                    <label class="block font-semibold text-slate-700 mb-1">Work Email Address *</label>
-                    <input type="email" name="email" inputmode="email" autocomplete="email" required placeholder="name@business.com" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400">
+                    <label for="lead-email" class="block font-semibold text-slate-700 mb-1">Work Email Address *</label>
+                    <input type="email" id="lead-email" name="email" inputmode="email" autocomplete="email" required placeholder="name@business.com" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-500">
                   </div>
                 </div>
 
                 <!-- Service Selection & Industry Selection Grid -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
-                    <label class="block font-semibold text-slate-700 mb-1">Service Interested In *</label>
+                    <label for="enquiry-service" class="block font-semibold text-slate-700 mb-1">Service Interested In *</label>
                     <select name="service" id="enquiry-service" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-slate-900 bg-white">
                       <option value="Lead Generation">Lead Generation</option>
                       <option value="Performance Marketing">Performance Marketing (Meta &amp; Google Ads)</option>
@@ -1130,7 +1117,7 @@
                     </select>
                   </div>
                   <div>
-                    <label class="block font-semibold text-slate-700 mb-1">Your Industry *</label>
+                    <label for="enquiry-sector" class="block font-semibold text-slate-700 mb-1">Your Industry *</label>
                     <select name="industry" id="enquiry-sector" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-slate-900 bg-white">
                       <option value="Healthcare & Clinics">Healthcare, Doctors &amp; Clinics</option>
                       <option value="Manufacturing & B2B">Manufacturing &amp; B2B</option>
@@ -1146,8 +1133,8 @@
 
                 <!-- Notes / Goals -->
                 <div>
-                  <label class="block font-semibold text-slate-700 mb-1">Your Key Growth Objective / Notes</label>
-                  <textarea name="notes" rows="2" placeholder="Tell us briefly about what you'd like to achieve..." class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400"></textarea>
+                  <label for="lead-notes" class="block font-semibold text-slate-700 mb-1">Your Key Growth Objective / Notes</label>
+                  <textarea name="notes" id="lead-notes" rows="2" placeholder="Tell us briefly about what you'd like to achieve..." class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-500"></textarea>
                 </div>
 
                 <!-- Submit Button -->
@@ -1694,8 +1681,8 @@
         
         <!-- Company Info (4 Cols) -->
         <div class="lg:col-span-4 space-y-4">
-          <a href="index.html" class="inline-block p-2.5 sm:p-3 rounded-xl bg-white shadow-xs">
-            <img src="assets/images/logo.png?v=3" alt="Curafy Digitech Logo" class="h-11 sm:h-12 w-auto">
+          <a href="index.html" class="inline-block p-2.5 sm:p-3 rounded-xl bg-white shadow-xs" aria-label="Curafy Digitech - Back to top">
+            <img src="assets/images/logo.png?v=4" alt="Curafy Digitech Logo" width="128" height="48" loading="lazy" decoding="async" class="h-11 sm:h-12 w-auto">
           </a>
           <p class="text-slate-400 leading-relaxed text-xs">
             Curafy Digitech is a premium digital growth agency. We combine strategy, creative, technology, performance marketing, and lead generation into a unified growth engine for modern businesses.
@@ -1770,9 +1757,9 @@
 
       </div>
 
-      <div class="pt-6 border-t border-slate-800 flex flex-wrap items-center justify-between gap-4 text-slate-500 text-[11px]">
-        <p>&copy; 2026 Curafy Digitech. All rights reserved. Official Inquiries: <a href="mailto:info@curafydigitech.com" class="text-slate-400 hover:underline">info@curafydigitech.com</a></p>
-        <p>Premium Digital Marketing Agency &bull; <a href="https://www.curafydigitech.com" class="text-slate-400">www.curafydigitech.com</a></p>
+      <div class="pt-6 border-t border-slate-800 flex flex-wrap items-center justify-between gap-4 text-slate-400 text-[11px]">
+        <p>&copy; 2026 Curafy Digitech. All rights reserved. Official Inquiries: <a href="mailto:info@curafydigitech.com" class="text-slate-300 hover:text-white hover:underline">info@curafydigitech.com</a></p>
+        <p>Premium Digital Marketing Agency &bull; <a href="https://www.curafydigitech.com" class="text-slate-300 hover:text-white">www.curafydigitech.com</a></p>
       </div>
 
     </div>
@@ -1783,7 +1770,7 @@
        ======================================================== -->
   <div id="consultation-modal" class="modal-overlay hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto">
     <div class="modal-box w-full max-w-lg rounded-2xl p-6 sm:p-8 relative shadow-2xl my-8 bg-white border border-slate-200">
-      <button data-close-modal class="absolute top-5 right-5 text-slate-400 hover:text-slate-700 p-1" aria-label="Close Modal">
+      <button data-close-modal class="absolute top-5 right-5 text-slate-500 hover:text-slate-800 p-1" aria-label="Close Modal">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
       
@@ -1801,23 +1788,23 @@
         <input type="hidden" name="_next" value="thank-you.html">
 
         <div>
-          <label class="block font-semibold text-slate-700 mb-1">Your Full Name *</label>
-          <input type="text" name="name" autocomplete="name" required placeholder="e.g. Rahul Sharma" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400">
+          <label for="modal-name" class="block font-semibold text-slate-700 mb-1">Your Full Name *</label>
+          <input type="text" id="modal-name" name="name" autocomplete="name" required placeholder="e.g. Rahul Sharma" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-500">
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block font-semibold text-slate-700 mb-1">Phone / WhatsApp Number *</label>
-            <input type="tel" name="phone" inputmode="tel" autocomplete="tel" required placeholder="+91 XXXXXXXXXX" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400">
+            <label for="modal-phone" class="block font-semibold text-slate-700 mb-1">Phone / WhatsApp Number *</label>
+            <input type="tel" id="modal-phone" name="phone" inputmode="tel" autocomplete="tel" required placeholder="+91 XXXXXXXXXX" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-500">
           </div>
           <div>
-            <label class="block font-semibold text-slate-700 mb-1">Work Email Address *</label>
-            <input type="email" name="email" inputmode="email" autocomplete="email" required placeholder="name@business.com" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400">
+            <label for="modal-email" class="block font-semibold text-slate-700 mb-1">Work Email Address *</label>
+            <input type="email" id="modal-email" name="email" inputmode="email" autocomplete="email" required placeholder="name@business.com" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-500">
           </div>
         </div>
 
         <div>
-          <label class="block font-semibold text-slate-700 mb-1">Service Interested In *</label>
+          <label for="modal-service" class="block font-semibold text-slate-700 mb-1">Service Interested In *</label>
           <select name="service" id="modal-service" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-slate-900 bg-white">
             <option value="Lead Generation">Lead Generation</option>
             <option value="Performance Marketing">Performance Marketing (Meta &amp; Google Ads)</option>
@@ -1832,8 +1819,8 @@
         </div>
 
         <div>
-          <label class="block font-semibold text-slate-700 mb-1">Notes / Business Goals</label>
-          <textarea name="notes" id="modal-notes" rows="3" placeholder="Tell us about your business goals and expectations..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400"></textarea>
+          <label for="modal-notes" class="block font-semibold text-slate-700 mb-1">Notes / Business Goals</label>
+          <textarea name="notes" id="modal-notes" rows="3" placeholder="Tell us about your business goals and expectations..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-500"></textarea>
         </div>
 
         <div class="pt-2">
@@ -1851,7 +1838,7 @@
        ======================================================== -->
   <div id="careers-modal" class="modal-overlay hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto">
     <div class="modal-box w-full max-w-xl rounded-2xl p-6 sm:p-8 relative shadow-2xl my-8 bg-white border border-slate-200">
-      <button data-close-modal class="absolute top-5 right-5 text-slate-400 hover:text-slate-700 p-1" aria-label="Close Modal">
+      <button data-close-modal class="absolute top-5 right-5 text-slate-500 hover:text-slate-800 p-1" aria-label="Close Modal">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
 
@@ -1873,23 +1860,23 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block font-semibold text-slate-700 mb-1">Your Full Name *</label>
-            <input type="text" name="name" required placeholder="e.g. Aman Sharma" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400">
+            <label for="career-name" class="block font-semibold text-slate-700 mb-1">Your Full Name *</label>
+            <input type="text" id="career-name" name="name" required placeholder="e.g. Aman Sharma" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-500">
           </div>
           <div>
-            <label class="block font-semibold text-slate-700 mb-1">Phone / WhatsApp *</label>
-            <input type="tel" name="phone" required placeholder="+91 XXXXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400">
+            <label for="career-phone" class="block font-semibold text-slate-700 mb-1">Phone / WhatsApp *</label>
+            <input type="tel" id="career-phone" name="phone" required placeholder="+91 XXXXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-500">
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block font-semibold text-slate-700 mb-1">Email Address *</label>
-            <input type="email" name="email" required placeholder="you@domain.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400">
+            <label for="career-email" class="block font-semibold text-slate-700 mb-1">Email Address *</label>
+            <input type="email" id="career-email" name="email" required placeholder="you@domain.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-500">
           </div>
           <div>
-            <label class="block font-semibold text-slate-700 mb-1">Role Applying For *</label>
-            <select name="position" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 bg-white">
+            <label for="career-position" class="block font-semibold text-slate-700 mb-1">Role Applying For *</label>
+            <select name="position" id="career-position" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 bg-white">
               <option value="Performance Marketer (Meta/Google Ads)">Performance Marketer (Meta/Google Ads)</option>
               <option value="SEO & Organic Growth Specialist">SEO &amp; Organic Growth Specialist</option>
               <option value="Full-Stack Web & Landing Page Developer">Web &amp; Landing Page Developer</option>
@@ -1901,8 +1888,8 @@
         </div>
 
         <div>
-          <label class="block font-semibold text-slate-700 mb-1">Portfolio / LinkedIn / Resume Link *</label>
-          <input type="url" name="portfolio_link" required placeholder="https://linkedin.com/in/... or Google Drive Link" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400">
+          <label for="career-portfolio" class="block font-semibold text-slate-700 mb-1">Portfolio / LinkedIn / Resume Link *</label>
+          <input type="url" id="career-portfolio" name="portfolio_link" required placeholder="https://linkedin.com/in/... or Google Drive Link" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-500">
         </div>
 
         <div class="pt-2">
@@ -1934,15 +1921,19 @@
   </button>
 
   <!-- Mitra AI Floating Assistant Widget -->
-  <script src="assets/js/mitra-ai.js"></script>
+  <script src="assets/js/mitra-ai.js" defer></script>
 
   <!-- Core Scripts -->
-  <script src="assets/js/main.js"></script>
-  <script src="assets/js/interactions.js"></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/interactions.js" defer></script>
 
   <script>
     // Initialize Lucide Icons
-    lucide.createIcons();
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    });
 
     // Scroll Progress Indicator
     window.addEventListener('scroll', () => {

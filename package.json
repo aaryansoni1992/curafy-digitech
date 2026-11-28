@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node admin/server.js",
     "admin": "node admin/server.js",
-    "seo": "node admin/server.js"
+    "seo": "node admin/server.js",
+    "build:css": "tailwindcss -i assets/css/input.css -o assets/css/tailwind.min.css --minify"
   },
   "keywords": [
     "seo",
@@ -17,5 +18,8 @@
     "sitemap"
   ],
   "author": "Curafy Digitech",
-  "license": "ISC"
+  "license": "ISC",
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
 }
