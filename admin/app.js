@@ -293,6 +293,7 @@ const PAGE_FILES = [
   'landing.html',
   'case-studies.html',
   'about.html',
+  'blog.html',
   'contact.html',
   'thank-you.html'
 ];
@@ -1654,3 +1655,353 @@ function showToast(message, type = 'success') {
     setTimeout(() => toast.remove(), 250);
   }, 4000);
 }
+
+// ================= BLOG POSTS MANAGER =================
+
+let allAdminBlogs = [];
+
+async function loadAdminBlogs() {
+  const container = document.getElementById('admin-blogs-list');
+  if (!container) return;
+
+  try {
+    if (isLocalMode) {
+      const res = await fetch('/api/blogs');
+      const json = await res.json();
+      allAdminBlogs = json.blogs || [];
+    } else {
+      const res = await fetch(`https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${REPO_BRANCH}/assets/data/blogs.json?t=${Date.now()}`);
+      if (res.ok) {
+        allAdminBlogs = await res.json();
+      } else {
+        allAdminBlogs = [];
+      }
+    }
+    renderAdminBlogsList();
+  } catch (err) {
+    container.innerHTML = `<div class="p-4 text-center text-xs text-rose-400">Error loading blogs: ${escapeHtml(err.message)}</div>`;
+  }
+}
+
+function renderAdminBlogsList() {
+  const container = document.getElementById('admin-blogs-list');
+  if (!container) return;
+
+  if (allAdminBlogs.length === 0) {
+    container.innerHTML = `
+      <div class="p-10 text-center glass-card rounded-xl border border-curafy-border text-slate-400">
+        <i data-lucide="file-text" class="w-10 h-10 mx-auto text-slate-600 mb-2"></i>
+        <p class="font-semibold text-sm text-slate-300">No blog posts found</p>
+        <p class="text-xs text-slate-500 mt-1">Click "Write New Blog Post" above to publish your first article.</p>
+      </div>
+    `;
+    refreshIcons();
+    return;
+  }
+
+  container.innerHTML = allAdminBlogs.map(b => {
+    return `
+      <div class="glass-card p-4 rounded-xl border border-curafy-border flex flex-col md:flex-row items-start md:items-center justify-between gap-4 hover:border-slate-700 transition">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="w-16 h-12 rounded-lg overflow-hidden bg-slate-900 shrink-0 border border-curafy-border">
+            <img src="${escapeHtml(b.image || '')}" alt="${escapeHtml(b.title)}" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=400&q=80'">
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-curafy-surface text-cyan-400 border border-curafy-border">${escapeHtml(b.category || 'General')}</span>
+              ${b.featured ? '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">★ Featured</span>' : ''}
+              <span class="text-[11px] text-slate-500">${escapeHtml(b.date || '')}</span>
+            </div>
+            <h4 class="font-bold text-sm text-white truncate mt-1">${escapeHtml(b.title)}</h4>
+            <div class="text-[11px] text-slate-400 font-mono truncate">slug: /blog-post.html?slug=${escapeHtml(b.slug)}</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0 self-end md:self-center">
+          <a href="/blog-post.html?slug=${encodeURIComponent(b.slug)}" target="_blank" class="p-2 rounded-lg bg-curafy-card hover:bg-slate-800 text-slate-300 hover:text-cyan-400 text-xs transition" title="Preview Article">
+            <i data-lucide="eye" class="w-4 h-4"></i>
+          </a>
+          <button type="button" onclick="openBlogEditorModal('${b.id}')" class="px-3 py-1.5 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/30 text-blue-300 hover:text-white font-semibold text-xs transition flex items-center gap-1 cursor-pointer">
+            <i data-lucide="edit-2" class="w-3.5 h-3.5"></i>
+            <span>Edit</span>
+          </button>
+          <button type="button" onclick="deleteBlogPost('${b.id}')" class="p-2 rounded-lg bg-rose-950/40 hover:bg-rose-900/60 border border-rose-500/30 text-rose-300 hover:text-white text-xs transition cursor-pointer" title="Delete Article">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  refreshIcons();
+}
+
+function openBlogEditorModal(blogId) {
+  const modal = document.getElementById('modal-blog-editor');
+  const heading = document.getElementById('blog-modal-heading');
+  const previewBox = document.getElementById('blog-image-preview-box');
+
+  if (blogId) {
+    const post = allAdminBlogs.find(b => String(b.id) === String(blogId));
+    if (!post) return;
+
+    heading.textContent = 'Edit Blog Article';
+    document.getElementById('blog-edit-id').value = post.id;
+    document.getElementById('blog-input-title').value = post.title || '';
+    document.getElementById('blog-input-slug').value = post.slug || '';
+    document.getElementById('blog-input-category').value = post.category || 'Healthcare Marketing';
+    document.getElementById('blog-input-author').value = post.author || 'Curafy Growth Team';
+    document.getElementById('blog-input-readtime').value = post.readTime || '5 min read';
+    document.getElementById('blog-input-image').value = post.image || '';
+    document.getElementById('blog-input-excerpt').value = post.excerpt || '';
+    document.getElementById('blog-input-featured').checked = Boolean(post.featured);
+    document.getElementById('blog-input-content').value = post.content || '';
+
+    if (post.image) {
+      previewBox.classList.remove('hidden');
+      document.getElementById('blog-image-preview-img').src = post.image;
+    } else {
+      previewBox.classList.add('hidden');
+    }
+  } else {
+    heading.textContent = 'Create New Blog Article';
+    document.getElementById('blog-edit-id').value = '';
+    document.getElementById('blog-input-title').value = '';
+    document.getElementById('blog-input-slug').value = '';
+    document.getElementById('blog-input-category').value = 'Healthcare Marketing';
+    document.getElementById('blog-input-author').value = 'Curafy Editorial Team';
+    document.getElementById('blog-input-readtime').value = '5 min read';
+    document.getElementById('blog-input-image').value = 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80';
+    document.getElementById('blog-input-excerpt').value = '';
+    document.getElementById('blog-input-featured').checked = false;
+    document.getElementById('blog-input-content').value = '<p class="lead text-lg text-slate-700 font-medium leading-relaxed mb-6">Write your opening hook here...</p>\n\n<h2>1. First Key Strategy</h2>\n<p>Explain your insight and framework in detail...</p>\n\n<div class="p-5 rounded-2xl bg-blue-50 border border-blue-200 text-blue-900 mb-6">\n  <h4 class="font-bold mb-1">Growth Insight</h4>\n  <p class="text-sm">Highlight key takeaway or actionable metric here.</p>\n</div>';
+
+    previewBox.classList.remove('hidden');
+    document.getElementById('blog-image-preview-img').src = 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80';
+  }
+
+  modal.classList.remove('hidden');
+  refreshIcons();
+}
+
+function closeBlogEditorModal() {
+  document.getElementById('modal-blog-editor').classList.add('hidden');
+}
+
+function onBlogTitleInput() {
+  const editId = document.getElementById('blog-edit-id').value;
+  const slugInput = document.getElementById('blog-input-slug');
+  const title = document.getElementById('blog-input-title').value;
+
+  if (!editId || !slugInput.value) {
+    slugInput.value = title.toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 60);
+  }
+}
+
+function onBlogImageChange() {
+  const imgUrl = document.getElementById('blog-input-image').value.trim();
+  const box = document.getElementById('blog-image-preview-box');
+  const img = document.getElementById('blog-image-preview-img');
+  if (imgUrl) {
+    box.classList.remove('hidden');
+    img.src = imgUrl;
+  } else {
+    box.classList.add('hidden');
+  }
+}
+
+function setSampleBlogImage() {
+  const sample = 'https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1200&q=80';
+  document.getElementById('blog-input-image').value = sample;
+  onBlogImageChange();
+}
+
+function insertContentTag(tag) {
+  const textarea = document.getElementById('blog-input-content');
+  const start = textarea.selectionStart;
+  const end = textarea.selectionEnd;
+  const selected = textarea.value.substring(start, end) || 'Sample Text';
+
+  let snippet = '';
+  if (tag === 'h2') snippet = `\n<h2>${selected}</h2>\n`;
+  else if (tag === 'h3') snippet = `\n<h3>${selected}</h3>\n`;
+  else if (tag === 'p') snippet = `\n<p>${selected}</p>\n`;
+  else if (tag === 'ul') snippet = `\n<ul>\n  <li>${selected}</li>\n  <li>Next actionable step</li>\n</ul>\n`;
+  else if (tag === 'tip') snippet = `\n<div class="p-5 rounded-2xl bg-blue-50 border border-blue-200 text-blue-900 mb-6">\n  <h4 class="font-bold mb-1">Growth Insight</h4>\n  <p class="text-sm">${selected}</p>\n</div>\n`;
+
+  textarea.setRangeText(snippet, start, end, 'end');
+  textarea.focus();
+}
+
+async function saveBlogPost() {
+  const btn = document.getElementById('btn-publish-blog');
+  const origBtnHtml = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Saving...</span>`;
+  refreshIcons();
+
+  const editId = document.getElementById('blog-edit-id').value;
+  const title = document.getElementById('blog-input-title').value.trim();
+  const slug = document.getElementById('blog-input-slug').value.trim();
+  const category = document.getElementById('blog-input-category').value;
+  const author = document.getElementById('blog-input-author').value.trim() || 'Curafy Editorial Team';
+  const readTime = document.getElementById('blog-input-readtime').value.trim() || '5 min read';
+  const image = document.getElementById('blog-input-image').value.trim() || 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80';
+  const excerpt = document.getElementById('blog-input-excerpt').value.trim();
+  const featured = document.getElementById('blog-input-featured').checked;
+  const content = document.getElementById('blog-input-content').value.trim();
+
+  if (!title || !slug || !content) {
+    showToast('Please provide a Title, Slug, and Article Content.', 'error');
+    btn.disabled = false;
+    btn.innerHTML = origBtnHtml;
+    return;
+  }
+
+  const todayStr = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+  if (featured) {
+    allAdminBlogs.forEach(b => { b.featured = false; });
+  }
+
+  if (editId) {
+    const idx = allAdminBlogs.findIndex(b => String(b.id) === String(editId));
+    if (idx !== -1) {
+      allAdminBlogs[idx] = {
+        ...allAdminBlogs[idx],
+        title,
+        slug,
+        category,
+        author,
+        readTime,
+        image,
+        excerpt: excerpt || title,
+        featured,
+        content
+      };
+    }
+  } else {
+    allAdminBlogs.unshift({
+      id: Date.now().toString(),
+      title,
+      slug,
+      category,
+      author,
+      readTime,
+      date: todayStr,
+      image,
+      excerpt: excerpt || title,
+      featured,
+      content
+    });
+  }
+
+  try {
+    if (isLocalMode) {
+      const res = await fetch('/api/blogs/save', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ blogs: allAdminBlogs })
+      });
+      const data = await res.json();
+      if (!data.success) throw new Error(data.error || 'Server error');
+    } else {
+      let token = getGithubToken();
+      if (!token) {
+        token = prompt('Enter your GitHub Personal Access Token to commit the new blog post to the live site:');
+        if (!token) throw new Error('GitHub Token required to commit live blog changes.');
+        setGithubToken(token);
+      }
+
+      const fileInfoRes = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/assets/data/blogs.json`, {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      const fileInfo = await fileInfoRes.json();
+      const currentSha = fileInfoRes.ok ? fileInfo.sha : undefined;
+
+      const commitRes = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/assets/data/blogs.json`, {
+        method: 'PUT',
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          message: `blog: publish/update article "${title}" via Curafy Admin`,
+          content: btoa(unescape(encodeURIComponent(JSON.stringify(allAdminBlogs, null, 2)))),
+          sha: currentSha,
+          branch: REPO_BRANCH
+        })
+      });
+
+      if (!commitRes.ok) {
+        const errJson = await commitRes.json();
+        throw new Error(errJson.message || 'GitHub commit failed');
+      }
+    }
+
+    showToast('Article published & saved successfully!', 'success');
+    closeBlogEditorModal();
+    renderAdminBlogsList();
+  } catch (err) {
+    showToast(`Failed to publish blog: ${err.message}`, 'error');
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = origBtnHtml;
+    refreshIcons();
+  }
+}
+
+async function deleteBlogPost(id) {
+  const post = allAdminBlogs.find(b => String(b.id) === String(id));
+  if (!post) return;
+  if (!confirm(`Are you sure you want to permanently delete article "${post.title}"?`)) return;
+
+  allAdminBlogs = allAdminBlogs.filter(b => String(b.id) !== String(id));
+
+  try {
+    if (isLocalMode) {
+      await fetch('/api/blogs/save', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ blogs: allAdminBlogs })
+      });
+    } else {
+      const token = getGithubToken();
+      if (!token) throw new Error('GitHub token required.');
+      const fileInfoRes = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/assets/data/blogs.json`, {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      const currentSha = fileInfoRes.ok ? (await fileInfoRes.json()).sha : undefined;
+
+      await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/assets/data/blogs.json`, {
+        method: 'PUT',
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          message: `blog: delete article "${post.title}" via Curafy Admin`,
+          content: btoa(unescape(encodeURIComponent(JSON.stringify(allAdminBlogs, null, 2)))),
+          sha: currentSha,
+          branch: REPO_BRANCH
+        })
+      });
+    }
+    showToast('Article deleted successfully!', 'info');
+    renderAdminBlogsList();
+  } catch (err) {
+    showToast(`Delete failed: ${err.message}`, 'error');
+  }
+}
+
+// Hook into tab switching: when tab-blogs is clicked, load blogs
+const origSwitchTab = switchTab;
+switchTab = function(tabId) {
+  origSwitchTab(tabId);
+  if (tabId === 'tab-blogs') {
+    loadAdminBlogs();
+  }
+};
