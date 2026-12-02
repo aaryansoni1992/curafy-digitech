@@ -6,4 +6,4 @@ Disallow: /.seo_backups/
 Disallow: /thank-you.html
 
 # Sitemaps
-Sitemap: https://www.curafydigitech.com/sitemap.xml
+Sitemap: https://curafydigitech.com/sitemap.xml

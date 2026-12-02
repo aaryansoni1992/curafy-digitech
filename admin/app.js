@@ -13,7 +13,7 @@ const DEFAULT_ALLOWED_EMAILS = [
 
 let pagesData = [];
 let activeIndex = 0;
-let currentDomain = 'https://www.curafydigitech.com';
+let currentDomain = 'https://curafydigitech.com';
 let serpDevice = 'desktop';
 
 const isLocalMode = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
@@ -307,7 +307,7 @@ async function fetchPages() {
       if (!json.success) throw new Error(json.error || 'Failed to fetch pages');
 
       pagesData = json.pages || [];
-      currentDomain = json.domain || 'https://www.curafydigitech.com';
+      currentDomain = json.domain || 'https://curafydigitech.com';
       document.getElementById('site-domain-display').textContent = currentDomain;
       updateSiteHealthHeader(json);
       renderPagesList();

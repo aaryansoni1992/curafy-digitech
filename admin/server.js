@@ -18,10 +18,10 @@ function getSiteDomain() {
   if (fs.existsSync(cnamePath)) {
     try {
       const cname = fs.readFileSync(cnamePath, 'utf8').trim();
-      if (cname) return `https://www.${cname.replace(/^https?:\/\//, '').replace(/^www\./, '')}`;
+      if (cname) return `https://${cname.replace(/^https?:\/\//, '')}`;
     } catch (e) {}
   }
-  return 'https://www.curafydigitech.com';
+  return 'https://curafydigitech.com';
 }
 
 const MIME_TYPES = {
