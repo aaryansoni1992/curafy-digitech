@@ -532,3 +532,67 @@ button, a, input, select, textarea {
   }
 }
 
+/* ========================================================
+   3D ROTATING CURAFY LOGO EARTH GLOBE
+   ======================================================== */
+.curafy-earth-stage {
+  animation: earthGentleFloat 6.5s ease-in-out infinite;
+}
+
+.curafy-earth-sphere {
+  background: radial-gradient(circle at 32% 30%, #38BDF8 0%, #0284C7 24%, #1D4ED8 58%, #0C2563 86%, #061338 100%);
+  box-shadow:
+    0 24px 55px -12px rgba(29, 78, 216, 0.45),
+    0 0 38px rgba(56, 189, 248, 0.35),
+    inset 0 0 18px rgba(186, 230, 253, 0.45);
+}
+
+.curafy-earth-track {
+  animation: curafyEarthSpin 24s linear infinite;
+  will-change: transform;
+}
+
+.curafy-earth-shading {
+  background:
+    radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.12) 24%, transparent 48%),
+    radial-gradient(circle at 34% 34%, transparent 48%, rgba(6, 20, 62, 0.48) 78%, rgba(3, 10, 34, 0.88) 100%);
+  box-shadow:
+    inset 10px 10px 24px rgba(186, 230, 253, 0.5),
+    inset -18px -18px 34px rgba(3, 12, 42, 0.8);
+}
+
+.earth-pixel {
+  animation: earthGentleFloat 4.5s ease-in-out infinite;
+}
+
+.earth-pixel-delay {
+  animation: earthGentleFloat 4.5s ease-in-out 1.4s infinite;
+}
+
+@keyframes curafyEarthSpin {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+@keyframes earthGentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curafy-earth-track,
+  .curafy-earth-stage,
+  .earth-pixel,
+  .earth-pixel-delay {
+    animation: none;
+  }
+}
+
