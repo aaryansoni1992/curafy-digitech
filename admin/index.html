@@ -19,18 +19,18 @@
         extend: {
           colors: {
             curafy: {
-              dark: '#080D1A',
-              navy: '#0F172A',
-              surface: '#131C31',
-              card: '#18233C',
-              border: '#1E293B',
-              borderLight: '#334155',
+              dark: '#F8FAFC',
+              navy: '#FFFFFF',
+              surface: '#F1F5F9',
+              card: '#FFFFFF',
+              border: '#E2E8F0',
+              borderLight: '#CBD5E1',
               blue: '#2563EB',
               royal: '#1D4ED8',
-              cyan: '#06B6D4',
-              emerald: '#10B981',
-              amber: '#F59E0B',
-              rose: '#F43F5E'
+              cyan: '#0284C7',
+              emerald: '#059669',
+              amber: '#D97706',
+              rose: '#E11D48'
             }
           }
         }
@@ -42,29 +42,29 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <!-- Custom Styles -->
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=2">
 </head>
-<body class="bg-curafy-dark text-slate-100 min-h-screen flex flex-col font-sans antialiased selection:bg-curafy-blue selection:text-white">
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col font-sans antialiased selection:bg-curafy-blue selection:text-white">
 
   <!-- ================= AUTHENTICATION GATE (LOGIN SCREEN) ================= -->
-  <div id="auth-gate-screen" class="fixed inset-0 z-50 bg-[#080D1A] flex items-center justify-center p-4">
+  <div id="auth-gate-screen" class="fixed inset-0 z-50 bg-gradient-to-br from-slate-50 via-blue-50/60 to-white flex items-center justify-center p-4">
     <div class="relative w-full max-w-md">
       <!-- Glow background decoration -->
-      <div class="absolute -top-16 -left-16 w-56 h-56 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute -bottom-16 -right-16 w-56 h-56 bg-cyan-500/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -top-16 -left-16 w-56 h-56 bg-blue-400/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-16 -right-16 w-56 h-56 bg-cyan-400/15 rounded-full blur-3xl pointer-events-none"></div>
 
-      <div class="relative glass-card p-8 rounded-2xl border border-curafy-border shadow-2xl bg-[#0F172A]/90 backdrop-blur-xl">
+      <div class="relative glass-card p-8 rounded-2xl border border-slate-200 shadow-2xl bg-white/95 backdrop-blur-xl">
         
         <!-- Brand Header -->
         <div class="text-center mb-6">
-          <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-tr from-blue-600 via-curafy-blue to-cyan-400 p-0.5 shadow-lg shadow-cyan-500/20 flex items-center justify-center mb-3">
-            <div class="w-full h-full bg-[#0F172A] rounded-[14px] flex items-center justify-center">
-              <i data-lucide="shield-check" class="w-7 h-7 text-cyan-400"></i>
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-tr from-blue-600 via-curafy-blue to-cyan-500 p-0.5 shadow-lg shadow-blue-500/20 flex items-center justify-center mb-3">
+            <div class="w-full h-full bg-white rounded-[14px] flex items-center justify-center">
+              <i data-lucide="shield-check" class="w-7 h-7 text-blue-600"></i>
             </div>
           </div>
-          <h2 class="font-heading font-bold text-xl text-white">Curafy Digitech</h2>
-          <p class="text-xs text-slate-400 mt-1">SEO Command Center &amp; Page Manager</p>
-          <div class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-500/10 text-cyan-400 border border-cyan-500/30 text-[11px] font-semibold">
+          <h2 class="font-heading font-bold text-xl text-slate-900">Curafy Digitech</h2>
+          <p class="text-xs text-slate-500 mt-1">SEO Command Center &amp; Page Manager</p>
+          <div class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-[11px] font-semibold">
             <i data-lucide="lock" class="w-3 h-3"></i>
             <span>Administrator Access</span>
           </div>
@@ -72,24 +72,24 @@
 
         <!-- Google Sign-In Container -->
         <div class="space-y-4">
-          <div class="p-3.5 rounded-xl bg-curafy-surface border border-curafy-border text-center">
-            <p class="text-xs text-slate-300 font-medium mb-3">Sign in with your authorized Google / Gmail account</p>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-center">
+            <p class="text-xs text-slate-700 font-medium mb-3">Sign in with your authorized Google / Gmail account</p>
             
             <!-- Native Google Sign-In Button Target -->
             <div id="google-signin-btn-container" class="flex justify-center min-h-[44px]">
-              <div class="text-xs text-slate-400 flex items-center gap-2">
-                <i data-lucide="loader" class="w-4 h-4 animate-spin text-cyan-400"></i>
+              <div class="text-xs text-slate-500 flex items-center gap-2">
+                <i data-lucide="loader" class="w-4 h-4 animate-spin text-blue-600"></i>
                 <span>Loading Google Identity Services...</span>
               </div>
             </div>
 
             <!-- Fallback or Direct Gmail Sign-in -->
-            <div id="auth-manual-fallback" class="mt-4 pt-3 border-t border-slate-700/60 hidden">
-              <p class="text-[11px] text-slate-400 mb-2">Or verify via Admin Gmail / Passcode</p>
+            <div id="auth-manual-fallback" class="mt-4 pt-3 border-t border-slate-200 hidden">
+              <p class="text-[11px] text-slate-500 mb-2">Or verify via Admin Gmail / Passcode</p>
               <div class="space-y-2">
-                <input type="email" id="input-auth-email" placeholder="Enter your authorized Gmail..." class="w-full px-3 py-2 rounded-lg bg-curafy-dark border border-curafy-border text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400">
-                <input type="password" id="input-auth-pin" placeholder="Admin Passcode (Default: curafy2026)" class="w-full px-3 py-2 rounded-lg bg-curafy-dark border border-curafy-border text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400">
-                <button type="button" onclick="loginWithManualEmail()" class="w-full py-2 rounded-lg bg-curafy-blue hover:bg-blue-600 text-xs font-semibold text-white transition">
+                <input type="email" id="input-auth-email" placeholder="Enter your authorized Gmail..." class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600">
+                <input type="password" id="input-auth-pin" placeholder="Admin Passcode (Default: curafy2026)" class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600">
+                <button type="button" onclick="loginWithManualEmail()" class="w-full py-2 rounded-lg bg-curafy-blue hover:bg-blue-700 text-xs font-semibold text-white transition cursor-pointer">
                   Authenticate &amp; Enter
                 </button>
               </div>
@@ -100,42 +100,42 @@
           <div id="auth-alert-box" class="hidden p-3 rounded-xl border text-xs"></div>
 
           <!-- Auth Settings Link -->
-          <div class="flex items-center justify-between text-[11px] text-slate-400 pt-2">
-            <button type="button" onclick="toggleAuthSettings()" class="hover:text-cyan-400 flex items-center gap-1 transition">
+          <div class="flex items-center justify-between text-[11px] text-slate-500 pt-2">
+            <button type="button" onclick="toggleAuthSettings()" class="hover:text-blue-600 flex items-center gap-1 transition cursor-pointer">
               <i data-lucide="settings" class="w-3.5 h-3.5"></i>
               <span>Google OAuth &amp; Whitelist Config</span>
             </button>
-            <button type="button" onclick="toggleManualLogin()" class="text-cyan-400 hover:underline">
+            <button type="button" onclick="toggleManualLogin()" class="text-blue-600 font-semibold hover:underline cursor-pointer">
               Passcode Login
             </button>
           </div>
 
           <!-- Collapsible Google OAuth Config Form -->
-          <div id="auth-settings-panel" class="hidden p-4 rounded-xl bg-curafy-dark border border-curafy-border text-xs space-y-3">
-            <div class="flex items-center justify-between font-semibold text-slate-300">
+          <div id="auth-settings-panel" class="hidden p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-3">
+            <div class="flex items-center justify-between font-semibold text-slate-700">
               <span>Security Settings</span>
-              <span class="text-[10px] text-emerald-400 font-mono">Synced locally</span>
+              <span class="text-[10px] text-emerald-600 font-mono">Synced locally</span>
             </div>
             
             <div>
-              <label class="block text-[11px] text-slate-400 mb-1">Google OAuth Client ID:</label>
-              <input type="text" id="config-google-client-id" placeholder="xxxx.apps.googleusercontent.com" class="w-full px-2.5 py-1.5 rounded bg-curafy-surface border border-curafy-border font-mono text-[11px] text-cyan-300 focus:outline-none">
+              <label class="block text-[11px] text-slate-600 mb-1">Google OAuth Client ID:</label>
+              <input type="text" id="config-google-client-id" placeholder="xxxx.apps.googleusercontent.com" class="w-full px-2.5 py-1.5 rounded bg-white border border-slate-300 font-mono text-[11px] text-blue-700 focus:outline-none focus:border-blue-600">
               <span class="text-[10px] text-slate-500">From Google Cloud Console &gt; Credentials</span>
             </div>
 
             <div>
-              <label class="block text-[11px] text-slate-400 mb-1">Authorized Gmail Whitelist (Comma separated):</label>
-              <input type="text" id="config-allowed-emails" placeholder="aaryansoni1992@gmail.com, contact@curafydigitech.com" class="w-full px-2.5 py-1.5 rounded bg-curafy-surface border border-curafy-border font-mono text-[11px] text-cyan-300 focus:outline-none">
+              <label class="block text-[11px] text-slate-600 mb-1">Authorized Gmail Whitelist (Comma separated):</label>
+              <input type="text" id="config-allowed-emails" placeholder="aaryansoni1992@gmail.com, contact@curafydigitech.com" class="w-full px-2.5 py-1.5 rounded bg-white border border-slate-300 font-mono text-[11px] text-blue-700 focus:outline-none focus:border-blue-600">
               <span class="text-[10px] text-slate-500">Only these emails can log in.</span>
             </div>
 
             <div>
-              <label class="block text-[11px] text-slate-400 mb-1">GitHub Personal Access Token (For Live Saving):</label>
-              <input type="password" id="config-github-token" placeholder="ghp_... or gho_... (Required for live saving on GitHub Pages)" class="w-full px-2.5 py-1.5 rounded bg-curafy-surface border border-curafy-border font-mono text-[11px] text-cyan-300 focus:outline-none">
+              <label class="block text-[11px] text-slate-600 mb-1">GitHub Personal Access Token (For Live Saving):</label>
+              <input type="password" id="config-github-token" placeholder="ghp_... or gho_... (Required for live saving on GitHub Pages)" class="w-full px-2.5 py-1.5 rounded bg-white border border-slate-300 font-mono text-[11px] text-blue-700 focus:outline-none focus:border-blue-600">
               <span class="text-[10px] text-slate-500">Stored safely in your browser localStorage</span>
             </div>
 
-            <button type="button" onclick="saveAuthSettings()" class="w-full py-1.5 rounded bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs transition">
+            <button type="button" onclick="saveAuthSettings()" class="w-full py-1.5 rounded bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition cursor-pointer">
               Save Security Configuration
             </button>
           </div>
@@ -147,94 +147,94 @@
   </div>
 
   <!-- ================= AUTHENTICATED ADMIN APP ================= -->
-  <div id="main-admin-app" class="flex-1 flex flex-col min-h-screen">
+  <div id="main-admin-app" class="flex-1 flex flex-col min-h-screen bg-slate-50">
     
     <!-- Top Navigation Header -->
-    <header class="sticky top-0 z-40 bg-curafy-navy/90 backdrop-blur-md border-b border-curafy-border px-6 py-3 flex items-center justify-between shadow-lg">
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 px-6 py-3 flex items-center justify-between shadow-sm">
       <!-- Brand Info -->
       <div class="flex items-center gap-4">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-curafy-blue to-cyan-400 p-0.5 shadow-md shadow-blue-500/20 flex items-center justify-center">
-          <div class="w-full h-full bg-curafy-navy rounded-[10px] flex items-center justify-center">
-            <i data-lucide="sparkles" class="w-5 h-5 text-cyan-400"></i>
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-curafy-blue to-cyan-500 p-0.5 shadow-md shadow-blue-500/15 flex items-center justify-center">
+          <div class="w-full h-full bg-white rounded-[10px] flex items-center justify-center">
+            <i data-lucide="sparkles" class="w-5 h-5 text-blue-600"></i>
           </div>
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="font-heading font-bold text-lg tracking-tight text-white">Curafy Digitech</h1>
-            <span class="text-[11px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded-full bg-blue-500/10 text-cyan-400 border border-cyan-500/30">SEO Control</span>
+            <h1 class="font-heading font-bold text-lg tracking-tight text-slate-900">Curafy Digitech</h1>
+            <span class="text-[11px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">SEO Control</span>
           </div>
-          <div class="flex items-center gap-2 text-xs text-slate-400">
-            <i data-lucide="globe" class="w-3.5 h-3.5 text-slate-500"></i>
-            <span id="site-domain-display">https://www.curafydigitech.com</span>
+          <div class="flex items-center gap-2 text-xs text-slate-500">
+            <i data-lucide="globe" class="w-3.5 h-3.5 text-slate-400"></i>
+            <span id="site-domain-display">https://curafydigitech.com</span>
             <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-            <span id="live-mode-badge" class="text-emerald-400 font-semibold">Live Mode</span>
+            <span id="live-mode-badge" class="text-emerald-600 font-semibold">Live Mode</span>
           </div>
         </div>
       </div>
 
       <!-- Health Metrics Banner -->
-      <div class="hidden lg:flex items-center gap-4 px-4 py-2 rounded-xl bg-curafy-surface border border-curafy-border">
+      <div class="hidden lg:flex items-center gap-4 px-4 py-2 rounded-xl bg-slate-50 border border-slate-200">
         <div class="flex items-center gap-3">
           <div class="relative w-10 h-10 flex items-center justify-center">
             <svg class="w-10 h-10 transform -rotate-90">
-              <circle cx="20" cy="20" r="16" stroke="currentColor" stroke-width="3" class="text-slate-800" fill="transparent" />
-              <circle id="site-score-circle" cx="20" cy="20" r="16" stroke="currentColor" stroke-width="3" class="text-cyan-400 transition-all duration-700" fill="transparent" stroke-dasharray="100" stroke-dashoffset="25" stroke-linecap="round" />
+              <circle cx="20" cy="20" r="16" stroke="currentColor" stroke-width="3" class="text-slate-200" fill="transparent" />
+              <circle id="site-score-circle" cx="20" cy="20" r="16" stroke="currentColor" stroke-width="3" class="text-blue-600 transition-all duration-700" fill="transparent" stroke-dasharray="100" stroke-dashoffset="25" stroke-linecap="round" />
             </svg>
-            <span id="site-avg-score-text" class="absolute font-heading font-bold text-xs text-white">--</span>
+            <span id="site-avg-score-text" class="absolute font-heading font-bold text-xs text-slate-900">--</span>
           </div>
           <div>
-            <div class="text-[11px] text-slate-400 uppercase tracking-wider font-semibold">Site SEO Health</div>
-            <div id="site-health-status" class="text-xs font-medium text-emerald-400">Auditing pages...</div>
+            <div class="text-[11px] text-slate-500 uppercase tracking-wider font-semibold">Site SEO Health</div>
+            <div id="site-health-status" class="text-xs font-medium text-emerald-600">Auditing pages...</div>
           </div>
         </div>
 
-        <div class="h-8 w-px bg-slate-700/60"></div>
+        <div class="h-8 w-px bg-slate-200"></div>
 
         <div class="flex items-center gap-4 text-xs">
           <div>
-            <span class="text-slate-400">Pages:</span>
-            <span id="stat-total-pages" class="font-bold text-white ml-1">0</span>
+            <span class="text-slate-500">Pages:</span>
+            <span id="stat-total-pages" class="font-bold text-slate-900 ml-1">0</span>
           </div>
           <div>
-            <span class="text-slate-400">Issues:</span>
-            <span id="stat-critical-issues" class="font-bold text-rose-400 ml-1">0</span>
+            <span class="text-slate-500">Issues:</span>
+            <span id="stat-critical-issues" class="font-bold text-rose-600 ml-1">0</span>
           </div>
           <div>
-            <span class="text-slate-400">Warnings:</span>
-            <span id="stat-warnings" class="font-bold text-amber-400 ml-1">0</span>
+            <span class="text-slate-500">Warnings:</span>
+            <span id="stat-warnings" class="font-bold text-amber-600 ml-1">0</span>
           </div>
         </div>
       </div>
 
       <!-- Action Tools & User Profile / Logout -->
       <div class="flex items-center gap-3">
-        <button onclick="openSitemapModal()" class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-lg bg-curafy-surface hover:bg-curafy-card border border-curafy-border text-xs font-semibold text-slate-200 transition">
-          <i data-lucide="map" class="w-4 h-4 text-cyan-400"></i>
+        <button onclick="openSitemapModal()" class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 transition cursor-pointer">
+          <i data-lucide="map" class="w-4 h-4 text-blue-600"></i>
           <span>Sitemap</span>
         </button>
 
-        <button onclick="openRobotsModal()" class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-lg bg-curafy-surface hover:bg-curafy-card border border-curafy-border text-xs font-semibold text-slate-200 transition">
-          <i data-lucide="bot" class="w-4 h-4 text-purple-400"></i>
+        <button onclick="openRobotsModal()" class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 transition cursor-pointer">
+          <i data-lucide="bot" class="w-4 h-4 text-purple-600"></i>
           <span>robots.txt</span>
         </button>
 
-        <button onclick="reloadAllPages()" title="Refresh Data" class="p-2 rounded-lg bg-curafy-surface hover:bg-curafy-card border border-curafy-border text-slate-300 transition">
+        <button onclick="reloadAllPages()" title="Refresh Data" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600 transition cursor-pointer">
           <i data-lucide="refresh-cw" class="w-4 h-4"></i>
         </button>
 
         <!-- User Profile Pill & Logout -->
-        <div class="flex items-center gap-2 pl-2 border-l border-slate-700">
-          <div class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-curafy-surface border border-curafy-border">
+        <div class="flex items-center gap-2 pl-2 border-l border-slate-200">
+          <div class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200">
             <img id="user-avatar-img" src="/assets/images/curafy-logo-mark.png" alt="User Avatar" class="w-6 h-6 rounded-full object-cover bg-blue-600" onerror="this.src='/assets/images/curafy-logo-mark.png'">
             <div class="hidden md:flex flex-col text-left leading-tight">
-              <span id="user-display-name" class="text-xs font-semibold text-white truncate max-w-[120px]">Admin</span>
-              <span id="user-display-email" class="text-[10px] text-cyan-400 truncate max-w-[140px]">admin@gmail.com</span>
+              <span id="user-display-name" class="text-xs font-semibold text-slate-900 truncate max-w-[120px]">Admin</span>
+              <span id="user-display-email" class="text-[10px] text-blue-600 truncate max-w-[140px]">admin@gmail.com</span>
             </div>
           </div>
 
           <!-- Logout Button -->
-          <button onclick="logoutAdmin()" title="Log Out" class="p-2 rounded-lg bg-rose-950/60 hover:bg-rose-900 border border-rose-500/30 text-rose-300 hover:text-white transition flex items-center gap-1.5 text-xs font-semibold">
-            <i data-lucide="log-out" class="w-4 h-4 text-rose-400"></i>
+          <button onclick="logoutAdmin()" title="Log Out" class="p-2 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 transition flex items-center gap-1.5 text-xs font-semibold cursor-pointer">
+            <i data-lucide="log-out" class="w-4 h-4 text-rose-600"></i>
             <span class="hidden md:inline">Log Out</span>
           </button>
         </div>
@@ -246,16 +246,16 @@
     <div class="flex-1 flex overflow-hidden">
 
       <!-- Left Sidebar: Pages Explorer -->
-      <aside class="w-80 border-r border-curafy-border bg-curafy-navy/40 flex flex-col shrink-0">
+      <aside class="w-80 border-r border-slate-200 bg-white flex flex-col shrink-0">
         <!-- Search & Filter -->
-        <div class="p-3.5 border-b border-curafy-border">
+        <div class="p-3.5 border-b border-slate-200">
           <div class="relative">
             <i data-lucide="search" class="w-4 h-4 absolute left-3 top-2.5 text-slate-400"></i>
-            <input type="text" id="page-search-input" oninput="filterPagesList()" placeholder="Filter pages (e.g. services)..." class="w-full pl-9 pr-3 py-1.5 rounded-lg bg-curafy-surface border border-curafy-border text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition">
+            <input type="text" id="page-search-input" oninput="filterPagesList()" placeholder="Filter pages (e.g. services)..." class="w-full pl-9 pr-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 transition">
           </div>
-          <div class="flex items-center justify-between mt-2.5 px-1 text-[11px] text-slate-400">
+          <div class="flex items-center justify-between mt-2.5 px-1 text-[11px] text-slate-500">
             <span>Target HTML Files</span>
-            <span id="page-count-badge" class="px-1.5 py-0.5 rounded bg-curafy-surface font-mono text-[10px] text-cyan-400 border border-curafy-border">0 files</span>
+            <span id="page-count-badge" class="px-1.5 py-0.5 rounded bg-blue-50 font-mono text-[10px] text-blue-700 border border-blue-200">0 files</span>
           </div>
         </div>
 
@@ -265,35 +265,35 @@
         </div>
 
         <!-- Bottom Quick Info -->
-        <div class="p-3 border-t border-curafy-border bg-curafy-dark/60 text-[11px] text-slate-400 flex items-center justify-between">
+        <div class="p-3 border-t border-slate-200 bg-slate-50 text-[11px] text-slate-500 flex items-center justify-between">
           <div class="flex items-center gap-1.5">
-            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400"></i>
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600"></i>
             <span>Google Auth Guard:</span>
           </div>
-          <span class="text-emerald-400 font-semibold">Active</span>
+          <span class="text-emerald-600 font-semibold">Active</span>
         </div>
       </aside>
 
       <!-- Main Workspace Area -->
-      <main class="flex-1 overflow-y-auto bg-gradient-to-b from-curafy-dark to-[#050811] flex flex-col">
+      <main class="flex-1 overflow-y-auto bg-gradient-to-b from-slate-50 to-white flex flex-col">
         
         <!-- Page Header & Action Bar -->
-        <div id="workspace-header" class="bg-curafy-surface/60 border-b border-curafy-border px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+        <div id="workspace-header" class="bg-white border-b border-slate-200 px-6 py-4 flex flex-wrap items-center justify-between gap-4">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-blue-600/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+            <div class="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600">
               <i data-lucide="file-code" class="w-5 h-5"></i>
             </div>
             <div>
               <div class="flex items-center gap-2">
-                <h2 id="active-filename" class="font-heading font-bold text-lg text-white">index.html</h2>
+                <h2 id="active-filename" class="font-heading font-bold text-lg text-slate-900">index.html</h2>
                 <span id="active-score-badge" class="score-badge px-2.5 py-0.5 text-xs score-high">-- / 100</span>
               </div>
-              <div class="flex items-center gap-3 text-xs text-slate-400 mt-0.5">
-                <span>Size: <span id="active-filesize" class="text-slate-300 font-mono">--</span></span>
+              <div class="flex items-center gap-3 text-xs text-slate-500 mt-0.5">
+                <span>Size: <span id="active-filesize" class="text-slate-700 font-mono">--</span></span>
                 <span>•</span>
-                <span>Updated: <span id="active-lastmod" class="text-slate-300 font-mono">--</span></span>
+                <span>Updated: <span id="active-lastmod" class="text-slate-700 font-mono">--</span></span>
                 <span>•</span>
-                <button onclick="openBackupsModal()" class="text-cyan-400 hover:underline flex items-center gap-1">
+                <button onclick="openBackupsModal()" class="text-blue-600 hover:underline flex items-center gap-1 cursor-pointer">
                   <i data-lucide="history" class="w-3 h-3"></i> Backups
                 </button>
               </div>
@@ -301,12 +301,12 @@
           </div>
 
           <div class="flex items-center gap-2.5">
-            <a id="btn-view-current-page" href="/index.html" target="_blank" class="px-3.5 py-2 rounded-lg bg-curafy-card hover:bg-slate-800 border border-curafy-border text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition">
-              <i data-lucide="eye" class="w-4 h-4 text-slate-400"></i>
+            <a id="btn-view-current-page" href="/index.html" target="_blank" class="px-3.5 py-2 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 flex items-center gap-1.5 transition">
+              <i data-lucide="eye" class="w-4 h-4 text-slate-500"></i>
               <span>View Live Page</span>
             </a>
 
-            <button onclick="saveActivePageChanges()" id="btn-save-page" class="px-5 py-2 rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-semibold text-xs shadow-lg shadow-cyan-500/20 flex items-center gap-2 transition active:scale-95">
+            <button onclick="saveActivePageChanges()" id="btn-save-page" class="px-5 py-2 rounded-lg bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white font-semibold text-xs shadow-md shadow-blue-500/20 flex items-center gap-2 transition active:scale-95 cursor-pointer">
               <i data-lucide="save" class="w-4 h-4"></i>
               <span>Save &amp; Apply to Live Site</span>
             </button>
@@ -314,29 +314,29 @@
         </div>
 
         <!-- Navigation Tabs -->
-        <div class="bg-curafy-navy/40 border-b border-curafy-border px-6 flex items-center gap-2 overflow-x-auto">
-          <button onclick="switchTab('tab-meta')" id="nav-tab-meta" class="tab-btn px-4 py-3 text-xs font-semibold border-b-2 border-cyan-400 text-cyan-400 flex items-center gap-2 transition">
+        <div class="bg-white border-b border-slate-200 px-6 flex items-center gap-2 overflow-x-auto">
+          <button onclick="switchTab('tab-meta')" id="nav-tab-meta" class="tab-btn px-4 py-3 text-xs font-semibold border-b-2 border-blue-600 text-blue-600 flex items-center gap-2 transition cursor-pointer">
             <i data-lucide="tag" class="w-4 h-4"></i>
             <span>Meta Tags &amp; SEO</span>
           </button>
-          <button onclick="switchTab('tab-serp')" id="nav-tab-serp" class="tab-btn px-4 py-3 text-xs font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2 transition">
+          <button onclick="switchTab('tab-serp')" id="nav-tab-serp" class="tab-btn px-4 py-3 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-900 flex items-center gap-2 transition cursor-pointer">
             <i data-lucide="search" class="w-4 h-4"></i>
             <span>Google SERP Preview</span>
           </button>
-          <button onclick="switchTab('tab-social')" id="nav-tab-social" class="tab-btn px-4 py-3 text-xs font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2 transition">
+          <button onclick="switchTab('tab-social')" id="nav-tab-social" class="tab-btn px-4 py-3 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-900 flex items-center gap-2 transition cursor-pointer">
             <i data-lucide="share-2" class="w-4 h-4"></i>
             <span>Social Media (OG / Twitter)</span>
           </button>
-          <button onclick="switchTab('tab-schema')" id="nav-tab-schema" class="tab-btn px-4 py-3 text-xs font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2 transition">
+          <button onclick="switchTab('tab-schema')" id="nav-tab-schema" class="tab-btn px-4 py-3 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-900 flex items-center gap-2 transition cursor-pointer">
             <i data-lucide="code" class="w-4 h-4"></i>
             <span>Schema JSON-LD</span>
           </button>
-          <button onclick="switchTab('tab-audit')" id="nav-tab-audit" class="tab-btn px-4 py-3 text-xs font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2 transition">
+          <button onclick="switchTab('tab-audit')" id="nav-tab-audit" class="tab-btn px-4 py-3 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-900 flex items-center gap-2 transition cursor-pointer">
             <i data-lucide="check-circle-2" class="w-4 h-4"></i>
             <span>Page Health Audit</span>
           </button>
-          <button onclick="switchTab('tab-blogs')" id="nav-tab-blogs" class="tab-btn px-4 py-3 text-xs font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2 transition">
-            <i data-lucide="newspaper" class="w-4 h-4 text-emerald-400"></i>
+          <button onclick="switchTab('tab-blogs')" id="nav-tab-blogs" class="tab-btn px-4 py-3 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-900 flex items-center gap-2 transition cursor-pointer">
+            <i data-lucide="newspaper" class="w-4 h-4 text-emerald-600"></i>
             <span>Blog Manager</span>
           </button>
         </div>
@@ -352,56 +352,56 @@
               <div class="lg:col-span-2 space-y-5">
                 
                 <!-- Meta Title -->
-                <div class="glass-card p-5 rounded-xl border border-curafy-border">
+                <div class="glass-card p-5 rounded-xl border border-slate-200">
                   <div class="flex items-center justify-between mb-2">
-                    <label class="font-heading font-semibold text-sm text-slate-200 flex items-center gap-2">
+                    <label class="font-heading font-semibold text-sm text-slate-800 flex items-center gap-2">
                       <span>Meta Title</span>
-                      <span class="text-rose-400">*</span>
+                      <span class="text-rose-500">*</span>
                     </label>
                     <div class="text-xs">
-                      <span id="title-char-count" class="font-mono font-bold text-cyan-400">0</span>
-                      <span class="text-slate-400">/ 60 chars</span>
+                      <span id="title-char-count" class="font-mono font-bold text-blue-600">0</span>
+                      <span class="text-slate-500">/ 60 chars</span>
                     </div>
                   </div>
-                  <input type="text" id="input-title" oninput="onMetaChange()" placeholder="Enter page title..." class="w-full px-3.5 py-2.5 rounded-lg bg-curafy-surface border border-curafy-border text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition">
+                  <input type="text" id="input-title" oninput="onMetaChange()" placeholder="Enter page title..." class="w-full px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 focus:bg-white transition">
                   <div class="mt-2 flex items-center justify-between">
-                    <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden mr-3">
-                      <div id="title-char-bar" class="h-full bg-cyan-400 transition-all duration-300" style="width: 0%;"></div>
+                    <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden mr-3">
+                      <div id="title-char-bar" class="h-full bg-blue-600 transition-all duration-300" style="width: 0%;"></div>
                     </div>
-                    <span id="title-status-label" class="text-[11px] font-medium text-slate-400 shrink-0">Ideal: 50-60</span>
+                    <span id="title-status-label" class="text-[11px] font-medium text-slate-500 shrink-0">Ideal: 50-60</span>
                   </div>
                 </div>
 
                 <!-- Meta Description -->
-                <div class="glass-card p-5 rounded-xl border border-curafy-border">
+                <div class="glass-card p-5 rounded-xl border border-slate-200">
                   <div class="flex items-center justify-between mb-2">
-                    <label class="font-heading font-semibold text-sm text-slate-200 flex items-center gap-2">
+                    <label class="font-heading font-semibold text-sm text-slate-800 flex items-center gap-2">
                       <span>Meta Description</span>
-                      <span class="text-rose-400">*</span>
+                      <span class="text-rose-500">*</span>
                     </label>
                     <div class="text-xs">
-                      <span id="desc-char-count" class="font-mono font-bold text-cyan-400">0</span>
-                      <span class="text-slate-400">/ 160 chars</span>
+                      <span id="desc-char-count" class="font-mono font-bold text-blue-600">0</span>
+                      <span class="text-slate-500">/ 160 chars</span>
                     </div>
                   </div>
-                  <textarea id="input-desc" oninput="onMetaChange()" rows="3" placeholder="Enter meta description summarizing page content..." class="w-full px-3.5 py-2.5 rounded-lg bg-curafy-surface border border-curafy-border text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition resize-none"></textarea>
+                  <textarea id="input-desc" oninput="onMetaChange()" rows="3" placeholder="Enter meta description summarizing page content..." class="w-full px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 focus:bg-white transition resize-none"></textarea>
                   <div class="mt-2 flex items-center justify-between">
-                    <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden mr-3">
-                      <div id="desc-char-bar" class="h-full bg-cyan-400 transition-all duration-300" style="width: 0%;"></div>
+                    <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden mr-3">
+                      <div id="desc-char-bar" class="h-full bg-blue-600 transition-all duration-300" style="width: 0%;"></div>
                     </div>
-                    <span id="desc-status-label" class="text-[11px] font-medium text-slate-400 shrink-0">Ideal: 140-160</span>
+                    <span id="desc-status-label" class="text-[11px] font-medium text-slate-500 shrink-0">Ideal: 140-160</span>
                   </div>
                 </div>
 
                 <!-- Focus Keywords -->
-                <div class="glass-card p-5 rounded-xl border border-curafy-border">
+                <div class="glass-card p-5 rounded-xl border border-slate-200">
                   <div class="flex items-center justify-between mb-2">
-                    <label class="font-heading font-semibold text-sm text-slate-200">
+                    <label class="font-heading font-semibold text-sm text-slate-800">
                       Target Keywords (Comma Separated)
                     </label>
-                    <span class="text-[11px] text-slate-400">Used for density checks &amp; meta keywords</span>
+                    <span class="text-[11px] text-slate-500">Used for density checks &amp; meta keywords</span>
                   </div>
-                  <input type="text" id="input-keywords" oninput="onMetaChange()" placeholder="e.g. digital marketing agency, SEO services, clinic marketing" class="w-full px-3.5 py-2.5 rounded-lg bg-curafy-surface border border-curafy-border text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition">
+                  <input type="text" id="input-keywords" oninput="onMetaChange()" placeholder="e.g. digital marketing agency, SEO services, clinic marketing" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 focus:bg-white transition">
                   <div id="keyword-chips-container" class="flex flex-wrap gap-1.5 mt-3"></div>
                 </div>
 
@@ -409,18 +409,18 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                   
                   <!-- Canonical URL -->
-                  <div class="glass-card p-5 rounded-xl border border-curafy-border">
+                  <div class="glass-card p-5 rounded-xl border border-slate-200">
                     <div class="flex items-center justify-between mb-2">
-                      <label class="font-heading font-semibold text-sm text-slate-200">Canonical URL</label>
-                      <button type="button" onclick="autoGenerateCanonical()" class="text-[11px] text-cyan-400 hover:underline">Auto-Set</button>
+                      <label class="font-heading font-semibold text-sm text-slate-800">Canonical URL</label>
+                      <button type="button" onclick="autoGenerateCanonical()" class="text-[11px] text-blue-600 font-semibold hover:underline cursor-pointer">Auto-Set</button>
                     </div>
-                    <input type="url" id="input-canonical" oninput="onMetaChange()" placeholder="https://www.curafydigitech.com/page.html" class="w-full px-3.5 py-2 rounded-lg bg-curafy-surface border border-curafy-border text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition">
+                    <input type="url" id="input-canonical" oninput="onMetaChange()" placeholder="https://curafydigitech.com/page.html" class="w-full px-3.5 py-2 rounded-lg bg-slate-50 border border-slate-300 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 focus:bg-white transition">
                   </div>
 
                   <!-- Robots Meta -->
-                  <div class="glass-card p-5 rounded-xl border border-curafy-border">
-                    <label class="font-heading font-semibold text-sm text-slate-200 mb-2 block">Robots Directives</label>
-                    <select id="input-robots" onchange="onMetaChange()" class="w-full px-3.5 py-2 rounded-lg bg-curafy-surface border border-curafy-border text-xs text-white focus:outline-none focus:border-cyan-400 transition">
+                  <div class="glass-card p-5 rounded-xl border border-slate-200">
+                    <label class="font-heading font-semibold text-sm text-slate-800 mb-2 block">Robots Directives</label>
+                    <select id="input-robots" onchange="onMetaChange()" class="w-full px-3.5 py-2 rounded-lg bg-slate-50 border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white transition">
                       <option value="index, follow">index, follow (Standard: Index &amp; Pass PageRank)</option>
                       <option value="noindex, follow">noindex, follow (Hide from Google, Follow links)</option>
                       <option value="index, nofollow">index, nofollow (Index page, Ignore links)</option>
@@ -436,57 +436,57 @@
               <div class="space-y-5">
                 
                 <!-- Quick SERP Glance -->
-                <div class="glass-card p-5 rounded-xl border border-curafy-border">
+                <div class="glass-card p-5 rounded-xl border border-slate-200">
                   <div class="flex items-center justify-between mb-3">
                     <div class="flex items-center gap-2">
-                      <i data-lucide="eye" class="w-4 h-4 text-cyan-400"></i>
-                      <span class="font-heading font-semibold text-xs text-slate-200 uppercase tracking-wider">Live Google Snippet</span>
+                      <i data-lucide="eye" class="w-4 h-4 text-blue-600"></i>
+                      <span class="font-heading font-semibold text-xs text-slate-700 uppercase tracking-wider">Live Google Snippet</span>
                     </div>
-                    <button onclick="switchTab('tab-serp')" class="text-[11px] text-cyan-400 hover:underline">Full View →</button>
+                    <button onclick="switchTab('tab-serp')" class="text-[11px] text-blue-600 font-semibold hover:underline cursor-pointer">Full View →</button>
                   </div>
-                  <div class="bg-white rounded-lg p-3 text-slate-800 text-xs shadow">
-                    <div class="text-[11px] text-emerald-800 flex items-center gap-1 font-mono truncate">
-                      <span id="quick-serp-url">https://www.curafydigitech.com</span>
+                  <div class="bg-slate-50 rounded-lg p-3 text-slate-800 text-xs border border-slate-200">
+                    <div class="text-[11px] text-emerald-700 flex items-center gap-1 font-mono truncate">
+                      <span id="quick-serp-url">https://curafydigitech.com</span>
                     </div>
-                    <div id="quick-serp-title" class="text-blue-800 font-medium text-sm mt-0.5 truncate hover:underline cursor-pointer">Curafy Digitech Title</div>
+                    <div id="quick-serp-title" class="text-blue-700 font-medium text-sm mt-0.5 truncate hover:underline cursor-pointer">Curafy Digitech Title</div>
                     <div id="quick-serp-desc" class="text-slate-600 text-[11px] mt-1 line-clamp-2">Meta description preview will appear here...</div>
                   </div>
                 </div>
 
                 <!-- Keyword Presence Checklist -->
-                <div class="glass-card p-5 rounded-xl border border-curafy-border">
+                <div class="glass-card p-5 rounded-xl border border-slate-200">
                   <div class="flex items-center gap-2 mb-3">
-                    <i data-lucide="target" class="w-4 h-4 text-emerald-400"></i>
-                    <span class="font-heading font-semibold text-xs text-slate-200 uppercase tracking-wider">Keyword Placement</span>
+                    <i data-lucide="target" class="w-4 h-4 text-emerald-600"></i>
+                    <span class="font-heading font-semibold text-xs text-slate-700 uppercase tracking-wider">Keyword Placement</span>
                   </div>
                   <div class="space-y-2 text-xs">
-                    <div class="flex items-center justify-between p-2 rounded bg-curafy-surface border border-curafy-border">
-                      <span class="text-slate-300">In Meta Title</span>
-                      <span id="kw-check-title" class="font-semibold text-rose-400">✕ Missing</span>
+                    <div class="flex items-center justify-between p-2 rounded bg-slate-50 border border-slate-200">
+                      <span class="text-slate-700">In Meta Title</span>
+                      <span id="kw-check-title" class="font-semibold text-rose-600">✕ Missing</span>
                     </div>
-                    <div class="flex items-center justify-between p-2 rounded bg-curafy-surface border border-curafy-border">
-                      <span class="text-slate-300">In Meta Description</span>
-                      <span id="kw-check-desc" class="font-semibold text-rose-400">✕ Missing</span>
+                    <div class="flex items-center justify-between p-2 rounded bg-slate-50 border border-slate-200">
+                      <span class="text-slate-700">In Meta Description</span>
+                      <span id="kw-check-desc" class="font-semibold text-rose-600">✕ Missing</span>
                     </div>
-                    <div class="flex items-center justify-between p-2 rounded bg-curafy-surface border border-curafy-border">
-                      <span class="text-slate-300">In H1 Heading</span>
-                      <span id="kw-check-h1" class="font-semibold text-rose-400">✕ Missing</span>
+                    <div class="flex items-center justify-between p-2 rounded bg-slate-50 border border-slate-200">
+                      <span class="text-slate-700">In H1 Heading</span>
+                      <span id="kw-check-h1" class="font-semibold text-rose-600">✕ Missing</span>
                     </div>
-                    <div class="flex items-center justify-between p-2 rounded bg-curafy-surface border border-curafy-border">
-                      <span class="text-slate-300">In URL Slug</span>
-                      <span id="kw-check-url" class="font-semibold text-emerald-400">✓ Present</span>
+                    <div class="flex items-center justify-between p-2 rounded bg-slate-50 border border-slate-200">
+                      <span class="text-slate-700">In URL Slug</span>
+                      <span id="kw-check-url" class="font-semibold text-emerald-600">✓ Present</span>
                     </div>
                   </div>
                 </div>
 
                 <!-- Live Mode Status Card -->
-                <div class="p-4 rounded-xl bg-blue-950/40 border border-blue-500/20 text-xs text-blue-200 space-y-1.5">
-                  <div class="flex items-center gap-1.5 font-semibold text-blue-300">
-                    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+                <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 text-xs text-slate-700 space-y-1.5">
+                  <div class="flex items-center gap-1.5 font-semibold text-blue-800">
+                    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-600"></i>
                     <span>Live Website Sync</span>
                   </div>
-                  <p class="text-slate-300 text-[11px] leading-relaxed">
-                    Saves made here are deployed directly to your GitHub repository and published automatically on <code class="text-cyan-300 font-mono">curafydigitech.com</code> via GitHub Pages.
+                  <p class="text-slate-600 text-[11px] leading-relaxed">
+                    Saves made here are deployed directly to your GitHub repository and published automatically on <code class="text-blue-700 font-semibold font-mono">curafydigitech.com</code> via GitHub Pages.
                   </p>
                 </div>
 
@@ -497,18 +497,18 @@
 
           <!-- ================= TAB 2: GOOGLE SERP PREVIEW ================= -->
           <section id="tab-serp" class="tab-panel hidden space-y-6">
-            <div class="glass-card p-6 rounded-xl border border-curafy-border">
-              <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-curafy-border">
+            <div class="glass-card p-6 rounded-xl border border-slate-200">
+              <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-200">
                 <div>
-                  <h3 class="font-heading font-bold text-base text-white">Google Search Result Simulator</h3>
-                  <p class="text-xs text-slate-400 mt-0.5">Real-time simulation of how this page appears in Google Search queries.</p>
+                  <h3 class="font-heading font-bold text-base text-slate-900">Google Search Result Simulator</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">Real-time simulation of how this page appears in Google Search queries.</p>
                 </div>
-                <div class="flex items-center gap-2 p-1 rounded-lg bg-curafy-surface border border-curafy-border">
-                  <button type="button" onclick="setSerpDevice('desktop')" id="btn-serp-desktop" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-curafy-blue text-white flex items-center gap-1.5 transition">
+                <div class="flex items-center gap-2 p-1 rounded-lg bg-slate-100 border border-slate-200">
+                  <button type="button" onclick="setSerpDevice('desktop')" id="btn-serp-desktop" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-curafy-blue text-white flex items-center gap-1.5 transition cursor-pointer">
                     <i data-lucide="monitor" class="w-3.5 h-3.5"></i>
                     <span>Desktop</span>
                   </button>
-                  <button type="button" onclick="setSerpDevice('mobile')" id="btn-serp-mobile" class="px-3 py-1.5 rounded-md text-xs font-semibold text-slate-400 hover:text-white flex items-center gap-1.5 transition">
+                  <button type="button" onclick="setSerpDevice('mobile')" id="btn-serp-mobile" class="px-3 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-1.5 transition cursor-pointer">
                     <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
                     <span>Mobile</span>
                   </button>
@@ -516,7 +516,7 @@
               </div>
 
               <!-- Previews Container -->
-              <div class="flex justify-center p-6 bg-[#202124]/30 rounded-xl border border-dashed border-slate-700">
+              <div class="flex justify-center p-6 bg-slate-100 rounded-xl border border-dashed border-slate-300">
                 
                 <!-- Desktop SERP -->
                 <div id="serp-desktop-container" class="google-preview-desktop w-full">
@@ -526,7 +526,7 @@
                     </div>
                     <div class="flex flex-col">
                       <span class="text-xs font-medium text-[#202124]">Curafy Digitech</span>
-                      <span id="serp-preview-url" class="site-url">https://www.curafydigitech.com</span>
+                      <span id="serp-preview-url" class="site-url">https://curafydigitech.com</span>
                     </div>
                   </div>
                   <h3 id="serp-preview-title" class="serp-title">Page Title Preview</h3>
@@ -539,7 +539,7 @@
                     <img src="/assets/images/favicon.svg" alt="Favicon" class="w-5 h-5 rounded-full bg-slate-100 p-0.5">
                     <div class="leading-tight">
                       <div class="text-xs font-medium text-slate-800">curafydigitech.com</div>
-                      <div id="serp-preview-mobile-url" class="text-[10px] text-slate-500 truncate">https://www.curafydigitech.com/</div>
+                      <div id="serp-preview-mobile-url" class="text-[10px] text-slate-500 truncate">https://curafydigitech.com/</div>
                     </div>
                   </div>
                   <h3 id="serp-preview-mobile-title" class="serp-title">Page Title Preview Mobile</h3>
@@ -550,21 +550,21 @@
 
               <!-- Pixel Width Meter -->
               <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                <div class="p-4 rounded-xl bg-curafy-surface border border-curafy-border">
-                  <div class="flex justify-between text-slate-300 font-semibold mb-1">
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <div class="flex justify-between text-slate-700 font-semibold mb-1">
                     <span>Google Title Pixel Width</span>
                     <span id="title-pixels-est">~380px / 600px max</span>
                   </div>
-                  <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                  <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
                     <div id="title-pixels-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 60%;"></div>
                   </div>
                 </div>
-                <div class="p-4 rounded-xl bg-curafy-surface border border-curafy-border">
-                  <div class="flex justify-between text-slate-300 font-semibold mb-1">
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <div class="flex justify-between text-slate-700 font-semibold mb-1">
                     <span>Snippet Truncation Risk</span>
-                    <span id="serp-risk-badge" class="text-emerald-400 font-bold">Low Risk (Safe)</span>
+                    <span id="serp-risk-badge" class="text-emerald-600 font-bold">Low Risk (Safe)</span>
                   </div>
-                  <p class="text-[11px] text-slate-400">Google desktop clips titles beyond ~600px width and descriptions beyond ~960px.</p>
+                  <p class="text-[11px] text-slate-500">Google desktop clips titles beyond ~600px width and descriptions beyond ~960px.</p>
                 </div>
               </div>
 
@@ -577,43 +577,43 @@
               
               <!-- Left: Settings Form -->
               <div class="space-y-5">
-                <div class="glass-card p-5 rounded-xl border border-curafy-border space-y-4">
-                  <h3 class="font-heading font-bold text-sm text-white flex items-center gap-2">
-                    <i data-lucide="share-2" class="w-4 h-4 text-cyan-400"></i>
+                <div class="glass-card p-5 rounded-xl border border-slate-200 space-y-4">
+                  <h3 class="font-heading font-bold text-sm text-slate-900 flex items-center gap-2">
+                    <i data-lucide="share-2" class="w-4 h-4 text-blue-600"></i>
                     <span>Open Graph (Facebook, LinkedIn, Slack)</span>
                   </h3>
 
                   <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1">OG Title</label>
-                    <input type="text" id="input-og-title" oninput="onSocialChange()" placeholder="Leave empty to use Meta Title" class="w-full px-3.5 py-2 rounded-lg bg-curafy-surface border border-curafy-border text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition">
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">OG Title</label>
+                    <input type="text" id="input-og-title" oninput="onSocialChange()" placeholder="Leave empty to use Meta Title" class="w-full px-3.5 py-2 rounded-lg bg-slate-50 border border-slate-300 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 focus:bg-white transition">
                   </div>
 
                   <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1">OG Description</label>
-                    <textarea id="input-og-desc" oninput="onSocialChange()" rows="2" placeholder="Leave empty to use Meta Description" class="w-full px-3.5 py-2 rounded-lg bg-curafy-surface border border-curafy-border text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition resize-none"></textarea>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">OG Description</label>
+                    <textarea id="input-og-desc" oninput="onSocialChange()" rows="2" placeholder="Leave empty to use Meta Description" class="w-full px-3.5 py-2 rounded-lg bg-slate-50 border border-slate-300 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 focus:bg-white transition resize-none"></textarea>
                   </div>
 
                   <div>
                     <div class="flex items-center justify-between mb-1">
-                      <label class="block text-xs font-semibold text-slate-300">Social Share Image URL (og:image)</label>
-                      <button type="button" onclick="setSampleOgImage()" class="text-[11px] text-cyan-400 hover:underline">Use Brand Logo Mark</button>
+                      <label class="block text-xs font-semibold text-slate-700">Social Share Image URL (og:image)</label>
+                      <button type="button" onclick="setSampleOgImage()" class="text-[11px] text-blue-600 font-semibold hover:underline cursor-pointer">Use Brand Logo Mark</button>
                     </div>
-                    <input type="text" id="input-og-image" oninput="onSocialChange()" placeholder="https://www.curafydigitech.com/assets/images/curafy-logo-mark.png" class="w-full px-3.5 py-2 rounded-lg bg-curafy-surface border border-curafy-border text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition">
-                    <p class="text-[11px] text-slate-400 mt-1">Recommended dimension: 1200 × 630 pixels (Aspect Ratio: 1.91:1)</p>
+                    <input type="text" id="input-og-image" oninput="onSocialChange()" placeholder="https://curafydigitech.com/assets/images/curafy-logo-mark.png" class="w-full px-3.5 py-2 rounded-lg bg-slate-50 border border-slate-300 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 focus:bg-white transition">
+                    <p class="text-[11px] text-slate-500 mt-1">Recommended dimension: 1200 × 630 pixels (Aspect Ratio: 1.91:1)</p>
                   </div>
 
                   <div class="grid grid-cols-2 gap-3">
                     <div>
-                      <label class="block text-xs font-semibold text-slate-300 mb-1">OG Type</label>
-                      <select id="input-og-type" onchange="onSocialChange()" class="w-full px-3 py-2 rounded-lg bg-curafy-surface border border-curafy-border text-xs text-white">
+                      <label class="block text-xs font-semibold text-slate-700 mb-1">OG Type</label>
+                      <select id="input-og-type" onchange="onSocialChange()" class="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-300 text-xs text-slate-900">
                         <option value="website">website</option>
                         <option value="article">article</option>
                         <option value="business.business">business.business</option>
                       </select>
                     </div>
                     <div>
-                      <label class="block text-xs font-semibold text-slate-300 mb-1">Twitter Card</label>
-                      <select id="input-twitter-card" onchange="onSocialChange()" class="w-full px-3 py-2 rounded-lg bg-curafy-surface border border-curafy-border text-xs text-white">
+                      <label class="block text-xs font-semibold text-slate-700 mb-1">Twitter Card</label>
+                      <select id="input-twitter-card" onchange="onSocialChange()" class="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-300 text-xs text-slate-900">
                         <option value="summary_large_image">summary_large_image (Big Banner)</option>
                         <option value="summary">summary (Small Thumbnail)</option>
                       </select>
@@ -628,11 +628,11 @@
                 
                 <!-- Facebook / LinkedIn Card -->
                 <div>
-                  <div class="text-xs font-heading font-semibold text-slate-300 uppercase tracking-wider mb-2 flex items-center gap-2">
-                    <i data-lucide="facebook" class="w-4 h-4 text-blue-500"></i>
+                  <div class="text-xs font-heading font-semibold text-slate-600 uppercase tracking-wider mb-2 flex items-center gap-2">
+                    <i data-lucide="facebook" class="w-4 h-4 text-blue-600"></i>
                     <span>Facebook &amp; LinkedIn Card Preview</span>
                   </div>
-                  <div class="social-preview-facebook">
+                  <div class="social-preview-facebook shadow-sm">
                     <div class="card-img" id="og-preview-img-box">
                       <img id="og-preview-img" src="/assets/images/curafy-logo-mark.png" alt="OG Preview" class="w-full h-full object-cover" onerror="this.src='/assets/images/curafy-logo-mark.jpg'">
                     </div>
@@ -646,11 +646,11 @@
 
                 <!-- Twitter / X Card -->
                 <div>
-                  <div class="text-xs font-heading font-semibold text-slate-300 uppercase tracking-wider mb-2 flex items-center gap-2">
-                    <i data-lucide="twitter" class="w-4 h-4 text-sky-400"></i>
+                  <div class="text-xs font-heading font-semibold text-slate-600 uppercase tracking-wider mb-2 flex items-center gap-2">
+                    <i data-lucide="twitter" class="w-4 h-4 text-sky-500"></i>
                     <span>Twitter / X Card Preview</span>
                   </div>
-                  <div class="social-preview-twitter">
+                  <div class="social-preview-twitter shadow-sm">
                     <div class="twitter-img">
                       <img id="twitter-preview-img" src="/assets/images/curafy-logo-mark.png" alt="Twitter Preview" class="w-full h-full object-cover">
                     </div>
@@ -669,20 +669,20 @@
 
           <!-- ================= TAB 4: SCHEMA JSON-LD ================= -->
           <section id="tab-schema" class="tab-panel hidden space-y-6">
-            <div class="glass-card p-6 rounded-xl border border-curafy-border">
-              <div class="flex flex-wrap items-center justify-between gap-4 mb-4 pb-4 border-b border-curafy-border">
+            <div class="glass-card p-6 rounded-xl border border-slate-200">
+              <div class="flex flex-wrap items-center justify-between gap-4 mb-4 pb-4 border-b border-slate-200">
                 <div>
-                  <h3 class="font-heading font-bold text-base text-white flex items-center gap-2">
-                    <i data-lucide="boxes" class="w-5 h-5 text-cyan-400"></i>
+                  <h3 class="font-heading font-bold text-base text-slate-900 flex items-center gap-2">
+                    <i data-lucide="boxes" class="w-5 h-5 text-blue-600"></i>
                     <span>Schema.org JSON-LD Structured Data</span>
                   </h3>
-                  <p class="text-xs text-slate-400 mt-0.5">Enables Google Rich Results, knowledge graphs, ratings, and FAQs in SERPs.</p>
+                  <p class="text-xs text-slate-500 mt-0.5">Enables Google Rich Results, knowledge graphs, ratings, and FAQs in SERPs.</p>
                 </div>
 
                 <!-- Template Presets Selector -->
                 <div class="flex items-center gap-2">
-                  <span class="text-xs text-slate-300 font-semibold">Load Template:</span>
-                  <select id="schema-template-select" class="px-3 py-1.5 rounded-lg bg-curafy-surface border border-curafy-border text-xs text-white">
+                  <span class="text-xs text-slate-600 font-semibold">Load Template:</span>
+                  <select id="schema-template-select" class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-300 text-xs text-slate-900">
                     <option value="organization">🏢 Organization (Agency HQ)</option>
                     <option value="localBusiness">📍 LocalBusiness (Marketing Agency)</option>
                     <option value="website">🌐 WebSite (SearchAction)</option>
@@ -690,7 +690,7 @@
                     <option value="faq">❓ FAQPage Schema</option>
                     <option value="breadcrumb">🧭 BreadcrumbList</option>
                   </select>
-                  <button type="button" onclick="applySchemaTemplate()" class="px-3 py-1.5 rounded-lg bg-curafy-blue hover:bg-blue-600 text-xs font-semibold text-white transition">
+                  <button type="button" onclick="applySchemaTemplate()" class="px-3 py-1.5 rounded-lg bg-curafy-blue hover:bg-blue-700 text-xs font-semibold text-white transition cursor-pointer">
                     Apply Preset
                   </button>
                 </div>
@@ -698,21 +698,21 @@
 
               <!-- Code Editor Area -->
               <div class="relative">
-                <div class="flex items-center justify-between px-3 py-1.5 bg-slate-900 border border-b-0 border-curafy-border rounded-t-lg text-xs font-mono text-slate-400">
+                <div class="flex items-center justify-between px-3 py-1.5 bg-slate-100 border border-b-0 border-slate-300 rounded-t-lg text-xs font-mono text-slate-600">
                   <span>&lt;script type="application/ld+json"&gt;</span>
                   <div class="flex items-center gap-2">
-                    <button type="button" onclick="validateAndFormatSchemaJson()" class="text-cyan-400 hover:text-cyan-300 flex items-center gap-1">
+                    <button type="button" onclick="validateAndFormatSchemaJson()" class="text-blue-600 hover:text-blue-800 font-semibold flex items-center gap-1 cursor-pointer">
                       <i data-lucide="check" class="w-3.5 h-3.5"></i>
                       <span>Format &amp; Validate</span>
                     </button>
-                    <button type="button" onclick="clearSchemaJson()" class="text-rose-400 hover:text-rose-300">Clear</button>
+                    <button type="button" onclick="clearSchemaJson()" class="text-rose-600 hover:text-rose-800 font-semibold cursor-pointer">Clear</button>
                   </div>
                 </div>
-                <textarea id="input-schema-json" rows="14" placeholder='{\n  "@context": "https://schema.org",\n  "@type": "Organization",\n  "name": "Curafy Digitech",\n  "url": "https://www.curafydigitech.com"\n}' class="w-full p-4 rounded-b-lg bg-[#0B0F19] border border-curafy-border font-mono text-xs text-cyan-300 focus:outline-none focus:border-cyan-400 transition resize-y"></textarea>
+                <textarea id="input-schema-json" rows="14" placeholder='{\n  "@context": "https://schema.org",\n  "@type": "Organization",\n  "name": "Curafy Digitech",\n  "url": "https://curafydigitech.com"\n}' class="w-full p-4 rounded-b-lg bg-slate-50 border border-slate-300 font-mono text-xs text-slate-800 focus:outline-none focus:border-blue-600 focus:bg-white transition resize-y"></textarea>
               </div>
 
-              <div id="schema-validation-msg" class="mt-3 text-xs flex items-center gap-1.5 text-slate-400">
-                <i data-lucide="info" class="w-4 h-4 text-blue-400"></i>
+              <div id="schema-validation-msg" class="mt-3 text-xs flex items-center gap-1.5 text-slate-500">
+                <i data-lucide="info" class="w-4 h-4 text-blue-600"></i>
                 <span>Valid JSON is injected automatically inside the HTML &lt;head&gt; tags on save.</span>
               </div>
             </div>
@@ -724,10 +724,10 @@
               
               <!-- Left 2 Cols: Detailed Audit Checklist -->
               <div class="lg:col-span-2 space-y-5">
-                <div class="glass-card p-6 rounded-xl border border-curafy-border">
+                <div class="glass-card p-6 rounded-xl border border-slate-200">
                   <div class="flex items-center justify-between mb-4">
-                    <h3 class="font-heading font-bold text-base text-white flex items-center gap-2">
-                      <i data-lucide="shield-alert" class="w-5 h-5 text-cyan-400"></i>
+                    <h3 class="font-heading font-bold text-base text-slate-900 flex items-center gap-2">
+                      <i data-lucide="shield-alert" class="w-5 h-5 text-blue-600"></i>
                       <span>Technical SEO &amp; Content Audit</span>
                     </h3>
                     <span id="audit-score-pill" class="score-badge px-3 py-1 text-sm score-high">-- / 100</span>
@@ -740,15 +740,15 @@
                 </div>
 
                 <!-- Images Missing Alt Tags Section -->
-                <div class="glass-card p-6 rounded-xl border border-curafy-border">
+                <div class="glass-card p-6 rounded-xl border border-slate-200">
                   <div class="flex items-center justify-between mb-3">
-                    <h4 class="font-heading font-semibold text-sm text-slate-200 flex items-center gap-2">
-                      <i data-lucide="image" class="w-4 h-4 text-purple-400"></i>
+                    <h4 class="font-heading font-semibold text-sm text-slate-800 flex items-center gap-2">
+                      <i data-lucide="image" class="w-4 h-4 text-purple-600"></i>
                       <span>Image Alt Tag Health</span>
                     </h4>
-                    <span id="image-audit-badge" class="text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">All Good</span>
+                    <span id="image-audit-badge" class="text-xs px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">All Good</span>
                   </div>
-                  <div id="missing-alt-images-list" class="text-xs text-slate-400 space-y-2">
+                  <div id="missing-alt-images-list" class="text-xs text-slate-500 space-y-2">
                     <!-- Rendered dynamically -->
                   </div>
                 </div>
@@ -756,39 +756,39 @@
 
               <!-- Right 1 Col: On-Page Structural Stats -->
               <div class="space-y-5">
-                <div class="glass-card p-5 rounded-xl border border-curafy-border space-y-4">
-                  <h4 class="font-heading font-semibold text-xs text-slate-300 uppercase tracking-wider flex items-center gap-2">
-                    <i data-lucide="file-text" class="w-4 h-4 text-cyan-400"></i>
+                <div class="glass-card p-5 rounded-xl border border-slate-200 space-y-4">
+                  <h4 class="font-heading font-semibold text-xs text-slate-700 uppercase tracking-wider flex items-center gap-2">
+                    <i data-lucide="file-text" class="w-4 h-4 text-blue-600"></i>
                     <span>Page Content Metrics</span>
                   </h4>
 
                   <div class="space-y-3 text-xs">
-                    <div class="flex justify-between items-center p-2.5 rounded-lg bg-curafy-surface border border-curafy-border">
-                      <span class="text-slate-400">Word Count</span>
-                      <span id="audit-stat-words" class="font-bold text-white font-mono">0 words</span>
+                    <div class="flex justify-between items-center p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                      <span class="text-slate-600">Word Count</span>
+                      <span id="audit-stat-words" class="font-bold text-slate-900 font-mono">0 words</span>
                     </div>
-                    <div class="flex justify-between items-center p-2.5 rounded-lg bg-curafy-surface border border-curafy-border">
-                      <span class="text-slate-400">Total Images</span>
-                      <span id="audit-stat-images" class="font-bold text-white font-mono">0</span>
+                    <div class="flex justify-between items-center p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                      <span class="text-slate-600">Total Images</span>
+                      <span id="audit-stat-images" class="font-bold text-slate-900 font-mono">0</span>
                     </div>
-                    <div class="flex justify-between items-center p-2.5 rounded-lg bg-curafy-surface border border-curafy-border">
-                      <span class="text-slate-400">H1 Headings</span>
-                      <span id="audit-stat-h1s" class="font-bold text-white font-mono">1</span>
+                    <div class="flex justify-between items-center p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                      <span class="text-slate-600">H1 Headings</span>
+                      <span id="audit-stat-h1s" class="font-bold text-slate-900 font-mono">1</span>
                     </div>
-                    <div class="flex justify-between items-center p-2.5 rounded-lg bg-curafy-surface border border-curafy-border">
-                      <span class="text-slate-400">H2 Subheadings</span>
-                      <span id="audit-stat-h2s" class="font-bold text-white font-mono">0</span>
+                    <div class="flex justify-between items-center p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                      <span class="text-slate-600">H2 Subheadings</span>
+                      <span id="audit-stat-h2s" class="font-bold text-slate-900 font-mono">0</span>
                     </div>
-                    <div class="flex justify-between items-center p-2.5 rounded-lg bg-curafy-surface border border-curafy-border">
-                      <span class="text-slate-400">H3 Subheadings</span>
-                      <span id="audit-stat-h3s" class="font-bold text-white font-mono">0</span>
+                    <div class="flex justify-between items-center p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                      <span class="text-slate-600">H3 Subheadings</span>
+                      <span id="audit-stat-h3s" class="font-bold text-slate-900 font-mono">0</span>
                     </div>
                   </div>
 
                   <!-- Detected H1 Text -->
-                  <div class="p-3 rounded-lg bg-slate-900 border border-curafy-border">
-                    <div class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">Detected &lt;h1&gt; Tag</div>
-                    <div id="audit-h1-text" class="text-xs text-cyan-300 italic font-mono break-words">None detected</div>
+                  <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                    <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1">Detected &lt;h1&gt; Tag</div>
+                    <div id="audit-h1-text" class="text-xs text-blue-700 italic font-mono break-words">None detected</div>
                   </div>
                 </div>
               </div>
@@ -798,22 +798,22 @@
 
           <!-- ================= TAB 6: BLOG MANAGER ================= -->
           <section id="tab-blogs" class="tab-panel hidden space-y-6">
-            <div class="glass-card p-6 rounded-xl border border-curafy-border">
-              <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-curafy-border">
+            <div class="glass-card p-6 rounded-xl border border-slate-200">
+              <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-200">
                 <div>
-                  <h3 class="font-heading font-bold text-lg text-white flex items-center gap-2">
-                    <i data-lucide="newspaper" class="w-5 h-5 text-emerald-400"></i>
+                  <h3 class="font-heading font-bold text-lg text-slate-900 flex items-center gap-2">
+                    <i data-lucide="newspaper" class="w-5 h-5 text-emerald-600"></i>
                     <span>Curafy Blog &amp; Content Publisher</span>
                   </h3>
-                  <p class="text-xs text-slate-400 mt-1">Easily write, edit, and publish articles directly to your live website.</p>
+                  <p class="text-xs text-slate-500 mt-1">Easily write, edit, and publish articles directly to your live website.</p>
                 </div>
 
                 <div class="flex items-center gap-3">
-                  <a href="/blog.html" target="_blank" class="px-3.5 py-2 rounded-lg bg-curafy-surface hover:bg-slate-800 border border-curafy-border text-xs font-semibold text-slate-300 flex items-center gap-1.5 transition">
-                    <i data-lucide="external-link" class="w-3.5 h-3.5 text-cyan-400"></i>
+                  <a href="/blog.html" target="_blank" class="px-3.5 py-2 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 flex items-center gap-1.5 transition">
+                    <i data-lucide="external-link" class="w-3.5 h-3.5 text-blue-600"></i>
                     <span>View Live Blog</span>
                   </a>
-                  <button type="button" onclick="openBlogEditorModal()" class="px-4 py-2 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-semibold text-xs shadow-lg shadow-emerald-500/20 flex items-center gap-1.5 transition cursor-pointer">
+                  <button type="button" onclick="openBlogEditorModal()" class="px-4 py-2 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold text-xs shadow-md shadow-emerald-500/20 flex items-center gap-1.5 transition cursor-pointer">
                     <i data-lucide="plus" class="w-4 h-4"></i>
                     <span>Write New Blog Post</span>
                   </button>
@@ -838,38 +838,38 @@
   <!-- ================= MODALS ================= -->
 
   <!-- Sitemap Modal -->
-  <div id="modal-sitemap" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
-    <div class="bg-curafy-navy border border-curafy-borderLight rounded-2xl w-full max-w-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
-      <div class="px-6 py-4 border-b border-curafy-border flex items-center justify-between">
+  <div id="modal-sitemap" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
         <div class="flex items-center gap-2">
-          <i data-lucide="map" class="w-5 h-5 text-cyan-400"></i>
-          <h3 class="font-heading font-bold text-base text-white">sitemap.xml Manager</h3>
+          <i data-lucide="map" class="w-5 h-5 text-blue-600"></i>
+          <h3 class="font-heading font-bold text-base text-slate-900">sitemap.xml Manager</h3>
         </div>
-        <button onclick="closeSitemapModal()" class="text-slate-400 hover:text-white p-1 rounded-lg">
+        <button onclick="closeSitemapModal()" class="text-slate-400 hover:text-slate-800 p-1 rounded-lg cursor-pointer">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
       <div class="p-6 flex-1 overflow-y-auto space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3 bg-curafy-surface p-3 rounded-xl border border-curafy-border text-xs">
-          <span class="text-slate-300">Auto-crawls all pages and formats XML with correct priority &amp; changefreq.</span>
-          <button onclick="generateFreshSitemap()" class="px-3.5 py-1.5 rounded-lg bg-curafy-blue hover:bg-blue-600 text-white font-semibold flex items-center gap-1.5 transition">
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs">
+          <span class="text-slate-600">Auto-crawls all pages and formats XML with correct priority &amp; changefreq.</span>
+          <button onclick="generateFreshSitemap()" class="px-3.5 py-1.5 rounded-lg bg-curafy-blue hover:bg-blue-700 text-white font-semibold flex items-center gap-1.5 transition cursor-pointer">
             <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
             <span>Regenerate from Detected Pages</span>
           </button>
         </div>
 
-        <textarea id="sitemap-xml-editor" rows="14" class="w-full p-4 rounded-xl bg-slate-950 border border-curafy-border font-mono text-xs text-cyan-300 focus:outline-none focus:border-cyan-400 transition resize-y"></textarea>
+        <textarea id="sitemap-xml-editor" rows="14" class="w-full p-4 rounded-xl bg-slate-50 border border-slate-300 font-mono text-xs text-slate-800 focus:outline-none focus:border-blue-600 focus:bg-white transition resize-y"></textarea>
       </div>
 
-      <div class="px-6 py-3 border-t border-curafy-border bg-curafy-surface/50 flex items-center justify-between">
-        <a href="/sitemap.xml" target="_blank" class="text-xs text-cyan-400 hover:underline flex items-center gap-1">
+      <div class="px-6 py-3 border-t border-slate-200 bg-slate-50 flex items-center justify-between">
+        <a href="/sitemap.xml" target="_blank" class="text-xs text-blue-600 font-semibold hover:underline flex items-center gap-1">
           <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
           <span>View Live sitemap.xml</span>
         </a>
         <div class="flex items-center gap-2">
-          <button onclick="closeSitemapModal()" class="px-4 py-2 rounded-lg bg-curafy-card hover:bg-slate-800 text-xs text-slate-300 font-semibold transition">Cancel</button>
-          <button onclick="saveSitemapXml()" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs text-white font-semibold flex items-center gap-1.5 transition">
+          <button onclick="closeSitemapModal()" class="px-4 py-2 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-xs text-slate-700 font-semibold transition cursor-pointer">Cancel</button>
+          <button onclick="saveSitemapXml()" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-xs text-white font-semibold flex items-center gap-1.5 transition cursor-pointer">
             <i data-lucide="check" class="w-4 h-4"></i>
             <span>Save sitemap.xml</span>
           </button>
@@ -879,31 +879,31 @@
   </div>
 
   <!-- Robots.txt Modal -->
-  <div id="modal-robots" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
-    <div class="bg-curafy-navy border border-curafy-borderLight rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
-      <div class="px-6 py-4 border-b border-curafy-border flex items-center justify-between">
+  <div id="modal-robots" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
         <div class="flex items-center gap-2">
-          <i data-lucide="bot" class="w-5 h-5 text-purple-400"></i>
-          <h3 class="font-heading font-bold text-base text-white">robots.txt Manager</h3>
+          <i data-lucide="bot" class="w-5 h-5 text-purple-600"></i>
+          <h3 class="font-heading font-bold text-base text-slate-900">robots.txt Manager</h3>
         </div>
-        <button onclick="closeRobotsModal()" class="text-slate-400 hover:text-white p-1 rounded-lg">
+        <button onclick="closeRobotsModal()" class="text-slate-400 hover:text-slate-800 p-1 rounded-lg cursor-pointer">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
       <div class="p-6 flex-1 overflow-y-auto space-y-4">
-        <p class="text-xs text-slate-400">Controls crawling permissions for search engine bots (Googlebot, Bingbot) and links to your sitemap.</p>
-        <textarea id="robots-txt-editor" rows="12" class="w-full p-4 rounded-xl bg-slate-950 border border-curafy-border font-mono text-xs text-green-400 focus:outline-none focus:border-purple-400 transition resize-y"></textarea>
+        <p class="text-xs text-slate-600">Controls crawling permissions for search engine bots (Googlebot, Bingbot) and links to your sitemap.</p>
+        <textarea id="robots-txt-editor" rows="12" class="w-full p-4 rounded-xl bg-slate-50 border border-slate-300 font-mono text-xs text-slate-800 focus:outline-none focus:border-purple-600 focus:bg-white transition resize-y"></textarea>
       </div>
 
-      <div class="px-6 py-3 border-t border-curafy-border bg-curafy-surface/50 flex items-center justify-between">
-        <a href="/robots.txt" target="_blank" class="text-xs text-purple-400 hover:underline flex items-center gap-1">
+      <div class="px-6 py-3 border-t border-slate-200 bg-slate-50 flex items-center justify-between">
+        <a href="/robots.txt" target="_blank" class="text-xs text-purple-600 font-semibold hover:underline flex items-center gap-1">
           <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
           <span>View Live robots.txt</span>
         </a>
         <div class="flex items-center gap-2">
-          <button onclick="closeRobotsModal()" class="px-4 py-2 rounded-lg bg-curafy-card hover:bg-slate-800 text-xs text-slate-300 font-semibold transition">Cancel</button>
-          <button onclick="saveRobotsTxt()" class="px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-xs text-white font-semibold flex items-center gap-1.5 transition">
+          <button onclick="closeRobotsModal()" class="px-4 py-2 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-xs text-slate-700 font-semibold transition cursor-pointer">Cancel</button>
+          <button onclick="saveRobotsTxt()" class="px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-700 text-xs text-white font-semibold flex items-center gap-1.5 transition cursor-pointer">
             <i data-lucide="check" class="w-4 h-4"></i>
             <span>Save robots.txt</span>
           </button>
@@ -913,38 +913,38 @@
   </div>
 
   <!-- Backups Modal -->
-  <div id="modal-backups" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
-    <div class="bg-curafy-navy border border-curafy-borderLight rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden flex flex-col max-h-[80vh]">
-      <div class="px-6 py-4 border-b border-curafy-border flex items-center justify-between">
+  <div id="modal-backups" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden flex flex-col max-h-[80vh]">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
         <div class="flex items-center gap-2">
-          <i data-lucide="history" class="w-5 h-5 text-cyan-400"></i>
-          <h3 class="font-heading font-bold text-base text-white">Safety Backups &amp; Revert</h3>
+          <i data-lucide="history" class="w-5 h-5 text-blue-600"></i>
+          <h3 class="font-heading font-bold text-base text-slate-900">Safety Backups &amp; Revert</h3>
         </div>
-        <button onclick="closeBackupsModal()" class="text-slate-400 hover:text-white p-1 rounded-lg">
+        <button onclick="closeBackupsModal()" class="text-slate-400 hover:text-slate-800 p-1 rounded-lg cursor-pointer">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
       <div class="p-6 flex-1 overflow-y-auto space-y-3">
-        <p class="text-xs text-slate-400">Every time you save SEO changes, an automatic backup snapshot is preserved in <code class="text-cyan-400 font-mono">.seo_backups/</code>.</p>
+        <p class="text-xs text-slate-600">Every time you save SEO changes, an automatic backup snapshot is preserved in <code class="text-blue-700 font-mono">.seo_backups/</code>.</p>
         <div id="backups-list-container" class="space-y-2"></div>
       </div>
 
-      <div class="px-6 py-3 border-t border-curafy-border bg-curafy-surface/50 flex justify-end">
-        <button onclick="closeBackupsModal()" class="px-4 py-2 rounded-lg bg-curafy-card hover:bg-slate-800 text-xs text-slate-300 font-semibold transition">Close</button>
+      <div class="px-6 py-3 border-t border-slate-200 bg-slate-50 flex justify-end">
+        <button onclick="closeBackupsModal()" class="px-4 py-2 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-xs text-slate-700 font-semibold transition cursor-pointer">Close</button>
       </div>
     </div>
   </div>
 
   <!-- Blog Editor Modal -->
-  <div id="modal-blog-editor" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden flex items-center justify-center p-4">
-    <div class="bg-curafy-navy border border-curafy-borderLight rounded-2xl w-full max-w-4xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
-      <div class="px-6 py-4 border-b border-curafy-border flex items-center justify-between">
+  <div id="modal-blog-editor" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-4xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
         <div class="flex items-center gap-2">
-          <i data-lucide="edit-3" class="w-5 h-5 text-emerald-400"></i>
-          <h3 id="blog-modal-heading" class="font-heading font-bold text-base text-white">Create New Blog Article</h3>
+          <i data-lucide="edit-3" class="w-5 h-5 text-emerald-600"></i>
+          <h3 id="blog-modal-heading" class="font-heading font-bold text-base text-slate-900">Create New Blog Article</h3>
         </div>
-        <button onclick="closeBlogEditorModal()" class="text-slate-400 hover:text-white p-1 rounded-lg">
+        <button onclick="closeBlogEditorModal()" class="text-slate-400 hover:text-slate-800 p-1 rounded-lg cursor-pointer">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -955,20 +955,20 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <!-- Post Title -->
           <div class="md:col-span-2">
-            <label class="block font-semibold text-slate-300 mb-1">Article Title *</label>
-            <input type="text" id="blog-input-title" oninput="onBlogTitleInput()" placeholder="e.g. 5 Local SEO Secrets for Hospitals in 2026" class="w-full px-3 py-2.5 rounded-lg bg-curafy-surface border border-curafy-border text-sm text-white focus:outline-none focus:border-cyan-400">
+            <label class="block font-semibold text-slate-700 mb-1">Article Title *</label>
+            <input type="text" id="blog-input-title" oninput="onBlogTitleInput()" placeholder="e.g. 5 Local SEO Secrets for Hospitals in 2026" class="w-full px-3 py-2.5 rounded-lg bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
           </div>
 
           <!-- Slug -->
           <div>
-            <label class="block font-semibold text-slate-300 mb-1">URL Slug (e.g. local-seo-secrets-hospitals)</label>
-            <input type="text" id="blog-input-slug" placeholder="auto-generated-from-title" class="w-full px-3 py-2 rounded-lg bg-curafy-surface border border-curafy-border font-mono text-cyan-300 focus:outline-none focus:border-cyan-400">
+            <label class="block font-semibold text-slate-700 mb-1">URL Slug (e.g. local-seo-secrets-hospitals)</label>
+            <input type="text" id="blog-input-slug" placeholder="auto-generated-from-title" class="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-300 font-mono text-blue-700 focus:outline-none focus:border-blue-600 focus:bg-white">
           </div>
 
           <!-- Category -->
           <div>
-            <label class="block font-semibold text-slate-300 mb-1">Category</label>
-            <select id="blog-input-category" class="w-full px-3 py-2 rounded-lg bg-curafy-surface border border-curafy-border text-white focus:outline-none focus:border-cyan-400">
+            <label class="block font-semibold text-slate-700 mb-1">Category</label>
+            <select id="blog-input-category" class="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
               <option value="Healthcare Marketing">Healthcare Marketing</option>
               <option value="Performance Marketing">Performance Marketing</option>
               <option value="SEO &amp; Search">SEO &amp; Search</option>
@@ -979,61 +979,61 @@
 
           <!-- Author -->
           <div>
-            <label class="block font-semibold text-slate-300 mb-1">Author Name</label>
-            <input type="text" id="blog-input-author" placeholder="Aaryan Soni / Curafy Growth Team" class="w-full px-3 py-2 rounded-lg bg-curafy-surface border border-curafy-border text-white focus:outline-none focus:border-cyan-400">
+            <label class="block font-semibold text-slate-700 mb-1">Author Name</label>
+            <input type="text" id="blog-input-author" placeholder="Aaryan Soni / Curafy Growth Team" class="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
           </div>
 
           <!-- Read Time -->
           <div>
-            <label class="block font-semibold text-slate-300 mb-1">Read Time Estimate</label>
-            <input type="text" id="blog-input-readtime" placeholder="e.g. 5 min read" class="w-full px-3 py-2 rounded-lg bg-curafy-surface border border-curafy-border text-white focus:outline-none focus:border-cyan-400">
+            <label class="block font-semibold text-slate-700 mb-1">Read Time Estimate</label>
+            <input type="text" id="blog-input-readtime" placeholder="e.g. 5 min read" class="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
           </div>
 
           <!-- Cover Image URL -->
           <div class="md:col-span-2">
             <div class="flex items-center justify-between mb-1">
-              <label class="font-semibold text-slate-300">Cover Image URL</label>
-              <button type="button" onclick="setSampleBlogImage()" class="text-[11px] text-cyan-400 hover:underline">Use Sample Marketing Image</button>
+              <label class="font-semibold text-slate-700">Cover Image URL</label>
+              <button type="button" onclick="setSampleBlogImage()" class="text-[11px] text-blue-600 font-semibold hover:underline cursor-pointer">Use Sample Marketing Image</button>
             </div>
-            <input type="url" id="blog-input-image" oninput="onBlogImageChange()" placeholder="https://images.unsplash.com/photo-..." class="w-full px-3 py-2 rounded-lg bg-curafy-surface border border-curafy-border text-white focus:outline-none focus:border-cyan-400">
-            <div id="blog-image-preview-box" class="mt-2 h-28 rounded-lg overflow-hidden border border-curafy-border bg-slate-900 hidden">
+            <input type="url" id="blog-input-image" oninput="onBlogImageChange()" placeholder="https://images.unsplash.com/photo-..." class="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
+            <div id="blog-image-preview-box" class="mt-2 h-28 rounded-lg overflow-hidden border border-slate-200 bg-slate-100 hidden">
               <img id="blog-image-preview-img" src="" alt="Preview" class="w-full h-full object-cover">
             </div>
           </div>
 
           <!-- Excerpt -->
           <div class="md:col-span-2">
-            <label class="block font-semibold text-slate-300 mb-1">Short Excerpt (2–3 sentences)</label>
-            <textarea id="blog-input-excerpt" rows="2" placeholder="Brief summary of the article for blog listing cards and search snippets..." class="w-full px-3 py-2 rounded-lg bg-curafy-surface border border-curafy-border text-white focus:outline-none focus:border-cyan-400 resize-none"></textarea>
+            <label class="block font-semibold text-slate-700 mb-1">Short Excerpt (2–3 sentences)</label>
+            <textarea id="blog-input-excerpt" rows="2" placeholder="Brief summary of the article for blog listing cards and search snippets..." class="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-300 text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white resize-none"></textarea>
           </div>
 
           <!-- Featured Checkbox -->
           <div class="md:col-span-2 flex items-center gap-2">
-            <input type="checkbox" id="blog-input-featured" class="w-4 h-4 rounded text-blue-600 focus:ring-0 bg-curafy-surface border-curafy-border">
-            <label for="blog-input-featured" class="text-xs text-slate-300 font-medium">Pin this as the Main Featured Article at top of Blog</label>
+            <input type="checkbox" id="blog-input-featured" class="w-4 h-4 rounded text-blue-600 focus:ring-0 bg-white border-slate-300">
+            <label for="blog-input-featured" class="text-xs text-slate-700 font-medium">Pin this as the Main Featured Article at top of Blog</label>
           </div>
         </div>
 
         <!-- Article Content Editor -->
         <div class="pt-2">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5 pb-1 border-b border-curafy-border">
-            <label class="font-semibold text-slate-300">Article Content (HTML / Rich Text)</label>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5 pb-1 border-b border-slate-200">
+            <label class="font-semibold text-slate-700">Article Content (HTML / Rich Text)</label>
             <div class="flex items-center gap-1.5">
-              <button type="button" onclick="insertContentTag('h2')" class="px-2 py-0.5 rounded bg-curafy-surface hover:bg-slate-800 text-[11px] text-slate-300 font-mono">+H2</button>
-              <button type="button" onclick="insertContentTag('h3')" class="px-2 py-0.5 rounded bg-curafy-surface hover:bg-slate-800 text-[11px] text-slate-300 font-mono">+H3</button>
-              <button type="button" onclick="insertContentTag('p')" class="px-2 py-0.5 rounded bg-curafy-surface hover:bg-slate-800 text-[11px] text-slate-300 font-mono">+Paragraph</button>
-              <button type="button" onclick="insertContentTag('ul')" class="px-2 py-0.5 rounded bg-curafy-surface hover:bg-slate-800 text-[11px] text-slate-300 font-mono">+Bullet List</button>
-              <button type="button" onclick="insertContentTag('tip')" class="px-2 py-0.5 rounded bg-curafy-surface hover:bg-slate-800 text-[11px] text-cyan-300 font-mono">+Tip Box</button>
+              <button type="button" onclick="insertContentTag('h2')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[11px] text-slate-700 font-mono cursor-pointer">+H2</button>
+              <button type="button" onclick="insertContentTag('h3')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[11px] text-slate-700 font-mono cursor-pointer">+H3</button>
+              <button type="button" onclick="insertContentTag('p')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[11px] text-slate-700 font-mono cursor-pointer">+Paragraph</button>
+              <button type="button" onclick="insertContentTag('ul')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[11px] text-slate-700 font-mono cursor-pointer">+Bullet List</button>
+              <button type="button" onclick="insertContentTag('tip')" class="px-2 py-0.5 rounded bg-blue-50 hover:bg-blue-100 border border-blue-200 text-[11px] text-blue-700 font-mono cursor-pointer">+Tip Box</button>
             </div>
           </div>
-          <textarea id="blog-input-content" rows="12" placeholder="Write or paste your article HTML here. You can use <p>, <h2>, <h3>, <ul>, <li> tags..." class="w-full p-4 rounded-xl bg-slate-950 border border-curafy-border font-mono text-xs text-slate-200 focus:outline-none focus:border-cyan-400 transition resize-y"></textarea>
+          <textarea id="blog-input-content" rows="12" placeholder="Write or paste your article HTML here. You can use <p>, <h2>, <h3>, <ul>, <li> tags..." class="w-full p-4 rounded-xl bg-slate-50 border border-slate-300 font-mono text-xs text-slate-800 focus:outline-none focus:border-blue-600 focus:bg-white transition resize-y"></textarea>
         </div>
 
       </div>
 
-      <div class="px-6 py-3 border-t border-curafy-border bg-curafy-surface/50 flex items-center justify-between">
-        <button onclick="closeBlogEditorModal()" class="px-4 py-2 rounded-lg bg-curafy-card hover:bg-slate-800 text-xs text-slate-300 font-semibold transition">Cancel</button>
-        <button onclick="saveBlogPost()" id="btn-publish-blog" class="px-5 py-2 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-xs text-white font-semibold flex items-center gap-1.5 transition shadow-lg shadow-emerald-500/20">
+      <div class="px-6 py-3 border-t border-slate-200 bg-slate-50 flex items-center justify-between">
+        <button onclick="closeBlogEditorModal()" class="px-4 py-2 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-xs text-slate-700 font-semibold transition cursor-pointer">Cancel</button>
+        <button onclick="saveBlogPost()" id="btn-publish-blog" class="px-5 py-2 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-xs text-white font-semibold flex items-center gap-1.5 transition shadow-md shadow-emerald-500/20 cursor-pointer">
           <i data-lucide="check" class="w-4 h-4"></i>
           <span>Publish Article to Website</span>
         </button>
@@ -1046,6 +1046,6 @@
   <div id="toast-container"></div>
 
   <!-- Application Logic -->
-  <script src="./app.js"></script>
+  <script src="./app.js?v=2"></script>
 </body>
 </html>

@@ -144,9 +144,9 @@ function initGoogleAuth() {
         </svg>
         <span>Connect Google Sign-In</span>
       </button>
-      <div class="text-[11px] text-slate-400">
+      <div class="text-[11px] text-slate-500">
         Click above to link your Google OAuth Client ID, or use 
-        <button type="button" onclick="toggleManualLogin()" class="text-cyan-400 hover:underline">Passcode Login</button>
+        <button type="button" onclick="toggleManualLogin()" class="text-blue-600 font-semibold hover:underline cursor-pointer">Passcode Login</button>
       </div>
     </div>
   `;
@@ -232,11 +232,11 @@ function logoutAdmin() {
 
 function showAuthAlert(msg, type = 'error') {
   const box = document.getElementById('auth-alert-box');
-  box.classList.remove('hidden', 'bg-rose-950/40', 'border-rose-500/30', 'text-rose-300', 'bg-blue-950/40', 'border-blue-500/30', 'text-blue-300');
+  box.classList.remove('hidden', 'bg-rose-50', 'border-rose-200', 'text-rose-800', 'bg-blue-50', 'border-blue-200', 'text-blue-800');
   if (type === 'error') {
-    box.classList.add('bg-rose-950/40', 'border-rose-500/30', 'text-rose-300');
+    box.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-800');
   } else {
-    box.classList.add('bg-blue-950/40', 'border-blue-500/30', 'text-blue-300');
+    box.classList.add('bg-blue-50', 'border-blue-200', 'text-blue-800');
   }
   box.innerHTML = msg;
 }
@@ -262,10 +262,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const liveBadge = document.getElementById('live-mode-badge');
   if (isLocalMode) {
     liveBadge.textContent = 'Local Mode (Node.js)';
-    liveBadge.className = 'text-cyan-400 font-semibold';
+    liveBadge.className = 'text-blue-600 font-semibold';
   } else {
     liveBadge.textContent = 'Live Mode (GitHub Sync)';
-    liveBadge.className = 'text-emerald-400 font-semibold';
+    liveBadge.className = 'text-emerald-600 font-semibold';
   }
 
   const currentUser = getStoredUser();
@@ -322,7 +322,7 @@ async function fetchPages() {
     // Live GitHub Pages mode (reads directly from GitHub repository)
     try {
       pagesData = [];
-      document.getElementById('pages-list-container').innerHTML = `<div class="p-4 text-center text-xs text-cyan-400"><i data-lucide="loader" class="w-4 h-4 animate-spin inline mr-1"></i> Syncing live pages from GitHub...</div>`;
+      document.getElementById('pages-list-container').innerHTML = `<div class="p-4 text-center text-xs text-blue-600"><i data-lucide="loader" class="w-4 h-4 animate-spin inline mr-1"></i> Syncing live pages from GitHub...</div>`;
       refreshIcons();
 
       const promises = PAGE_FILES.map(async (filename) => {
@@ -634,17 +634,17 @@ function updateSiteHealthHeader(data) {
   scoreCircle.style.strokeDashoffset = offset;
 
   if (avg >= 85) {
-    scoreCircle.className.baseVal = 'text-emerald-400 transition-all duration-700';
+    scoreCircle.className.baseVal = 'text-emerald-600 transition-all duration-700';
     healthStatus.textContent = 'Excellent Health';
-    healthStatus.className = 'text-xs font-medium text-emerald-400';
+    healthStatus.className = 'text-xs font-medium text-emerald-600';
   } else if (avg >= 65) {
-    scoreCircle.className.baseVal = 'text-amber-400 transition-all duration-700';
+    scoreCircle.className.baseVal = 'text-amber-500 transition-all duration-700';
     healthStatus.textContent = 'Good (Needs Polish)';
-    healthStatus.className = 'text-xs font-medium text-amber-400';
+    healthStatus.className = 'text-xs font-medium text-amber-600';
   } else {
-    scoreCircle.className.baseVal = 'text-rose-400 transition-all duration-700';
+    scoreCircle.className.baseVal = 'text-rose-600 transition-all duration-700';
     healthStatus.textContent = 'Needs Attention';
-    healthStatus.className = 'text-xs font-medium text-rose-400';
+    healthStatus.className = 'text-xs font-medium text-rose-600';
   }
 
   document.getElementById('stat-total-pages').textContent = pagesData.length;
@@ -681,22 +681,22 @@ function renderPagesList() {
     return `
       <div onclick="selectPage(${originalIndex})" class="p-3 rounded-xl cursor-pointer border transition-all ${
         isActive 
-          ? 'bg-curafy-surface border-cyan-500/50 shadow-md shadow-cyan-500/10' 
-          : 'bg-curafy-navy/60 hover:bg-curafy-surface/80 border-curafy-border'
+          ? 'bg-blue-50 border-blue-300 shadow-sm' 
+          : 'bg-white hover:bg-slate-50 border-slate-200'
       }">
         <div class="flex items-center justify-between mb-1">
           <div class="flex items-center gap-2">
-            <i data-lucide="${p.filename === 'index.html' ? 'home' : 'file-code'}" class="w-4 h-4 ${isActive ? 'text-cyan-400' : 'text-slate-400'}"></i>
-            <span class="font-heading font-semibold text-xs ${isActive ? 'text-white' : 'text-slate-300'} truncate max-w-[140px]">${p.filename}</span>
+            <i data-lucide="${p.filename === 'index.html' ? 'home' : 'file-code'}" class="w-4 h-4 ${isActive ? 'text-blue-600' : 'text-slate-400'}"></i>
+            <span class="font-heading font-semibold text-xs ${isActive ? 'text-blue-900' : 'text-slate-700'} truncate max-w-[140px]">${p.filename}</span>
           </div>
           <span class="score-badge px-2 py-0.5 text-[10px] ${badgeClass}">${score}</span>
         </div>
-        <div class="text-[11px] text-slate-400 truncate pl-6">
-          ${p.title ? escapeHtml(p.title) : '<span class="text-rose-400 italic">No Title Tag</span>'}
+        <div class="text-[11px] text-slate-500 truncate pl-6">
+          ${p.title ? escapeHtml(p.title) : '<span class="text-rose-600 italic">No Title Tag</span>'}
         </div>
         ${hasMissingMeta ? `
-          <div class="mt-2 flex items-center gap-1.5 pl-6 text-[10px] text-amber-400/90">
-            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+          <div class="mt-2 flex items-center gap-1.5 pl-6 text-[10px] text-amber-600">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
             <span>Needs social / meta tags</span>
           </div>
         ` : ''}
@@ -781,17 +781,17 @@ function onMetaChange() {
   tBar.style.width = `${Math.min(100, Math.round((tLen / 60) * 100))}%`;
 
   if (tLen >= 45 && tLen <= 65) {
-    tBar.className = 'h-full bg-emerald-400 transition-all duration-300';
+    tBar.className = 'h-full bg-emerald-500 transition-all duration-300';
     tStatus.textContent = 'Ideal length';
-    tStatus.className = 'text-[11px] font-medium text-emerald-400 shrink-0';
+    tStatus.className = 'text-[11px] font-medium text-emerald-600 shrink-0';
   } else if (tLen > 65) {
-    tBar.className = 'h-full bg-rose-400 transition-all duration-300';
+    tBar.className = 'h-full bg-rose-500 transition-all duration-300';
     tStatus.textContent = 'Too long (truncated)';
-    tStatus.className = 'text-[11px] font-medium text-rose-400 shrink-0';
+    tStatus.className = 'text-[11px] font-medium text-rose-600 shrink-0';
   } else {
-    tBar.className = 'h-full bg-amber-400 transition-all duration-300';
+    tBar.className = 'h-full bg-amber-500 transition-all duration-300';
     tStatus.textContent = 'A bit short';
-    tStatus.className = 'text-[11px] font-medium text-amber-400 shrink-0';
+    tStatus.className = 'text-[11px] font-medium text-amber-600 shrink-0';
   }
 
   const dLen = desc.length;
@@ -801,17 +801,17 @@ function onMetaChange() {
   dBar.style.width = `${Math.min(100, Math.round((dLen / 160) * 100))}%`;
 
   if (dLen >= 120 && dLen <= 165) {
-    dBar.className = 'h-full bg-emerald-400 transition-all duration-300';
+    dBar.className = 'h-full bg-emerald-500 transition-all duration-300';
     dStatus.textContent = 'Optimal length';
-    dStatus.className = 'text-[11px] font-medium text-emerald-400 shrink-0';
+    dStatus.className = 'text-[11px] font-medium text-emerald-600 shrink-0';
   } else if (dLen > 165) {
-    dBar.className = 'h-full bg-rose-400 transition-all duration-300';
+    dBar.className = 'h-full bg-rose-500 transition-all duration-300';
     dStatus.textContent = 'Too long (cut off)';
-    dStatus.className = 'text-[11px] font-medium text-rose-400 shrink-0';
+    dStatus.className = 'text-[11px] font-medium text-rose-600 shrink-0';
   } else {
-    dBar.className = 'h-full bg-amber-400 transition-all duration-300';
+    dBar.className = 'h-full bg-amber-500 transition-all duration-300';
     dStatus.textContent = 'A bit short';
-    dStatus.className = 'text-[11px] font-medium text-amber-400 shrink-0';
+    dStatus.className = 'text-[11px] font-medium text-amber-600 shrink-0';
   }
 
   renderKeywordChips(keywords);
@@ -840,11 +840,11 @@ function onMetaChange() {
   const riskBadge = document.getElementById('serp-risk-badge');
   if (estPixels > 580) {
     riskBadge.textContent = 'High Truncation Risk';
-    riskBadge.className = 'text-rose-400 font-bold';
+    riskBadge.className = 'text-rose-600 font-bold';
     pixelBar.className = 'h-full bg-rose-500 transition-all duration-300';
   } else {
     riskBadge.textContent = 'Low Risk (Safe)';
-    riskBadge.className = 'text-emerald-400 font-bold';
+    riskBadge.className = 'text-emerald-600 font-bold';
     pixelBar.className = 'h-full bg-emerald-500 transition-all duration-300';
   }
 }
@@ -886,7 +886,7 @@ function renderKeywordChips(keywordsStr) {
   }
   const chips = keywordsStr.split(',').map(k => k.trim()).filter(Boolean);
   container.innerHTML = chips.map(chip => `
-    <span class="px-2 py-0.5 rounded-full bg-cyan-950/60 text-cyan-300 border border-cyan-500/30 text-[11px] font-medium flex items-center gap-1">
+    <span class="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-[11px] font-medium flex items-center gap-1">
       <i data-lucide="tag" class="w-3 h-3"></i>
       <span>${escapeHtml(chip)}</span>
     </span>
@@ -904,24 +904,24 @@ function checkKeywordPlacement(keywordsStr, title, desc, page) {
   if (!firstKw) {
     [kwTitleEl, kwDescEl, kwH1El, kwUrlEl].forEach(el => {
       el.textContent = '—';
-      el.className = 'font-semibold text-slate-500';
+      el.className = 'font-semibold text-slate-400';
     });
     return;
   }
 
   kwTitleEl.textContent = title.toLowerCase().includes(firstKw) ? '✓ Present' : '✕ Missing';
-  kwTitleEl.className = title.toLowerCase().includes(firstKw) ? 'font-semibold text-emerald-400' : 'font-semibold text-rose-400';
+  kwTitleEl.className = title.toLowerCase().includes(firstKw) ? 'font-semibold text-emerald-600' : 'font-semibold text-rose-600';
 
   kwDescEl.textContent = desc.toLowerCase().includes(firstKw) ? '✓ Present' : '✕ Missing';
-  kwDescEl.className = desc.toLowerCase().includes(firstKw) ? 'font-semibold text-emerald-400' : 'font-semibold text-rose-400';
+  kwDescEl.className = desc.toLowerCase().includes(firstKw) ? 'font-semibold text-emerald-600' : 'font-semibold text-rose-600';
 
   const h1 = page && page.contentAnalysis && page.contentAnalysis.h1s && page.contentAnalysis.h1s[0] ? page.contentAnalysis.h1s[0].toLowerCase() : '';
   kwH1El.textContent = h1.includes(firstKw) ? '✓ Present' : '✕ Missing';
-  kwH1El.className = h1.includes(firstKw) ? 'font-semibold text-emerald-400' : 'font-semibold text-rose-400';
+  kwH1El.className = h1.includes(firstKw) ? 'font-semibold text-emerald-600' : 'font-semibold text-rose-600';
 
   const slug = page ? page.filename.toLowerCase() : '';
   kwUrlEl.textContent = slug.includes(firstKw.replace(/\s+/g, '-')) ? '✓ Present' : '✕ Missing';
-  kwUrlEl.className = slug.includes(firstKw.replace(/\s+/g, '-')) ? 'font-semibold text-emerald-400' : 'font-semibold text-slate-400';
+  kwUrlEl.className = slug.includes(firstKw.replace(/\s+/g, '-')) ? 'font-semibold text-emerald-600' : 'font-semibold text-slate-500';
 }
 
 function renderPageAudit(page) {
@@ -936,21 +936,21 @@ function renderPageAudit(page) {
 
   auditContainer.innerHTML = checks.map(c => {
     let icon = 'check-circle';
-    let iconClass = 'text-emerald-400';
-    let bgClass = 'bg-curafy-surface border-curafy-border';
+    let iconClass = 'text-emerald-600';
+    let bgClass = 'bg-slate-50 border-slate-200';
 
     if (!c.passed) {
       if (c.type === 'critical') {
         icon = 'x-circle';
-        iconClass = 'text-rose-400';
-        bgClass = 'bg-rose-950/20 border-rose-500/30';
+        iconClass = 'text-rose-600';
+        bgClass = 'bg-rose-50 border-rose-200';
       } else if (c.type === 'warning') {
         icon = 'alert-triangle';
-        iconClass = 'text-amber-400';
-        bgClass = 'bg-amber-950/20 border-amber-500/30';
+        iconClass = 'text-amber-600';
+        bgClass = 'bg-amber-50 border-amber-200';
       } else {
         icon = 'info';
-        iconClass = 'text-blue-400';
+        iconClass = 'text-blue-600';
       }
     }
 
@@ -958,7 +958,7 @@ function renderPageAudit(page) {
       <div class="flex items-start gap-3 p-3 rounded-lg border ${bgClass} text-xs">
         <i data-lucide="${icon}" class="w-4 h-4 mt-0.5 ${iconClass} shrink-0"></i>
         <div class="flex-1">
-          <span class="${c.passed ? 'text-slate-200' : 'text-slate-100 font-medium'}">${c.message}</span>
+          <span class="${c.passed ? 'text-slate-700' : 'text-slate-900 font-medium'}">${c.message}</span>
         </div>
       </div>
     `;
@@ -978,16 +978,16 @@ function renderPageAudit(page) {
 
   if (missingImgs.length === 0) {
     imgBadge.textContent = 'All Good (100%)';
-    imgBadge.className = 'text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
-    imgListContainer.innerHTML = '<div class="text-emerald-400 flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5"></i> All &lt;img&gt; tags have descriptive alt attributes!</div>';
+    imgBadge.className = 'text-xs px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200';
+    imgListContainer.innerHTML = '<div class="text-emerald-600 font-medium flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5"></i> All &lt;img&gt; tags have descriptive alt attributes!</div>';
   } else {
     imgBadge.textContent = `${missingImgs.length} Missing`;
-    imgBadge.className = 'text-xs px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 border border-rose-500/30';
+    imgBadge.className = 'text-xs px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200';
     imgListContainer.innerHTML = `
-      <p class="text-rose-300 font-medium mb-1">Search engines use image alt text to understand context. Missing in:</p>
+      <p class="text-rose-700 font-medium mb-1">Search engines use image alt text to understand context. Missing in:</p>
       <div class="space-y-1 max-h-36 overflow-y-auto">
         ${missingImgs.map(src => `
-          <div class="p-1.5 rounded bg-curafy-surface border border-curafy-border font-mono text-[11px] text-slate-300 truncate">
+          <div class="p-1.5 rounded bg-slate-50 border border-slate-200 font-mono text-[11px] text-slate-700 truncate">
             &lt;img src="${escapeHtml(src)}"&gt;
           </div>
         `).join('')}
@@ -1001,14 +1001,14 @@ function switchTab(tabId) {
   document.getElementById(tabId).classList.remove('hidden');
 
   document.querySelectorAll('.tab-btn').forEach(b => {
-    b.classList.remove('border-cyan-400', 'text-cyan-400');
-    b.classList.add('border-transparent', 'text-slate-400');
+    b.classList.remove('border-blue-600', 'text-blue-600');
+    b.classList.add('border-transparent', 'text-slate-500');
   });
 
   const activeBtn = document.getElementById(`nav-${tabId}`);
   if (activeBtn) {
-    activeBtn.classList.remove('border-transparent', 'text-slate-400');
-    activeBtn.classList.add('border-cyan-400', 'text-cyan-400');
+    activeBtn.classList.remove('border-transparent', 'text-slate-500');
+    activeBtn.classList.add('border-blue-600', 'text-blue-600');
   }
 
   refreshIcons();
@@ -1024,13 +1024,13 @@ function setSerpDevice(device) {
   if (device === 'desktop') {
     desktopContainer.classList.remove('hidden');
     mobileContainer.classList.add('hidden');
-    btnDesktop.className = 'px-3 py-1.5 rounded-md text-xs font-semibold bg-curafy-blue text-white flex items-center gap-1.5 transition';
-    btnMobile.className = 'px-3 py-1.5 rounded-md text-xs font-semibold text-slate-400 hover:text-white flex items-center gap-1.5 transition';
+    btnDesktop.className = 'px-3 py-1.5 rounded-md text-xs font-semibold bg-curafy-blue text-white flex items-center gap-1.5 transition cursor-pointer';
+    btnMobile.className = 'px-3 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-1.5 transition cursor-pointer';
   } else {
     desktopContainer.classList.add('hidden');
     mobileContainer.classList.remove('hidden');
-    btnMobile.className = 'px-3 py-1.5 rounded-md text-xs font-semibold bg-curafy-blue text-white flex items-center gap-1.5 transition';
-    btnDesktop.className = 'px-3 py-1.5 rounded-md text-xs font-semibold text-slate-400 hover:text-white flex items-center gap-1.5 transition';
+    btnMobile.className = 'px-3 py-1.5 rounded-md text-xs font-semibold bg-curafy-blue text-white flex items-center gap-1.5 transition cursor-pointer';
+    btnDesktop.className = 'px-3 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-1.5 transition cursor-pointer';
   }
 }
 
@@ -1375,17 +1375,17 @@ function validateAndFormatSchemaJson() {
   const raw = textarea.value.trim();
 
   if (!raw) {
-    msg.innerHTML = '<span class="text-slate-400">Schema is empty (no JSON-LD will be injected).</span>';
+    msg.innerHTML = '<span class="text-slate-500">Schema is empty (no JSON-LD will be injected).</span>';
     return;
   }
 
   try {
     const parsed = JSON.parse(raw);
     textarea.value = JSON.stringify(parsed, null, 2);
-    msg.innerHTML = '<span class="text-emerald-400 flex items-center gap-1"><i data-lucide="check" class="w-3.5 h-3.5"></i> Valid Schema.org JSON structure!</span>';
+    msg.innerHTML = '<span class="text-emerald-600 font-medium flex items-center gap-1"><i data-lucide="check" class="w-3.5 h-3.5"></i> Valid Schema.org JSON structure!</span>';
     refreshIcons();
   } catch (err) {
-    msg.innerHTML = `<span class="text-rose-400 flex items-center gap-1"><i data-lucide="alert-circle" class="w-3.5 h-3.5"></i> JSON Syntax Error: ${escapeHtml(err.message)}</span>`;
+    msg.innerHTML = `<span class="text-rose-600 font-medium flex items-center gap-1"><i data-lucide="alert-circle" class="w-3.5 h-3.5"></i> JSON Syntax Error: ${escapeHtml(err.message)}</span>`;
     refreshIcons();
   }
 }
@@ -1555,7 +1555,7 @@ async function openBackupsModal() {
 
   document.getElementById('modal-backups').classList.remove('hidden');
   const container = document.getElementById('backups-list-container');
-  container.innerHTML = `<div class="text-xs text-slate-400">Loading backups for ${page.filename}...</div>`;
+  container.innerHTML = `<div class="text-xs text-slate-500">Loading backups for ${page.filename}...</div>`;
 
   if (isLocalMode) {
     try {
@@ -1564,15 +1564,15 @@ async function openBackupsModal() {
       const backups = json.backups || [];
 
       if (backups.length === 0) {
-        container.innerHTML = `<div class="p-4 rounded-xl bg-curafy-surface border border-curafy-border text-center text-xs text-slate-400">No backups created yet for ${page.filename}. Backups are saved automatically upon clicking "Save & Apply".</div>`;
+        container.innerHTML = `<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center text-xs text-slate-500">No backups created yet for ${page.filename}. Backups are saved automatically upon clicking "Save & Apply".</div>`;
       } else {
         container.innerHTML = backups.map(b => `
-          <div class="flex items-center justify-between p-3 rounded-xl bg-curafy-surface border border-curafy-border text-xs">
+          <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
             <div class="flex items-center gap-2 truncate mr-2">
-              <i data-lucide="archive" class="w-4 h-4 text-cyan-400 shrink-0"></i>
-              <span class="font-mono text-slate-200 truncate">${escapeHtml(b)}</span>
+              <i data-lucide="archive" class="w-4 h-4 text-blue-600 shrink-0"></i>
+              <span class="font-mono text-slate-700 truncate">${escapeHtml(b)}</span>
             </div>
-            <button onclick="restoreBackup('${b}', '${page.filename}')" class="px-2.5 py-1 rounded bg-rose-950 hover:bg-rose-900 border border-rose-500/30 text-rose-300 font-semibold text-[11px] shrink-0 transition">
+            <button onclick="restoreBackup('${b}', '${page.filename}')" class="px-2.5 py-1 rounded bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-semibold text-[11px] shrink-0 transition cursor-pointer">
               Revert to this
             </button>
           </div>
@@ -1580,15 +1580,15 @@ async function openBackupsModal() {
         refreshIcons();
       }
     } catch (e) {
-      container.innerHTML = `<div class="text-xs text-rose-400">Failed to load backups: ${e.message}</div>`;
+      container.innerHTML = `<div class="text-xs text-rose-600">Failed to load backups: ${e.message}</div>`;
     }
   } else {
     // In GitHub Pages live mode, GitHub commits are the version history!
     container.innerHTML = `
-      <div class="p-4 rounded-xl bg-curafy-surface border border-curafy-border text-xs space-y-2">
-        <p class="text-slate-300 font-semibold">Git Commit History</p>
-        <p class="text-slate-400">On your live website, every change is tracked as a Git commit in your repository.</p>
-        <a href="https://github.com/${REPO_OWNER}/${REPO_NAME}/commits/${REPO_BRANCH}/${page.filename}" target="_blank" class="inline-flex items-center gap-1.5 text-cyan-400 hover:underline font-semibold mt-1">
+      <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-2">
+        <p class="text-slate-800 font-semibold">Git Commit History</p>
+        <p class="text-slate-600">On your live website, every change is tracked as a Git commit in your repository.</p>
+        <a href="https://github.com/${REPO_OWNER}/${REPO_NAME}/commits/${REPO_BRANCH}/${page.filename}" target="_blank" class="inline-flex items-center gap-1.5 text-blue-600 hover:underline font-semibold mt-1">
           <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
           <span>View ${page.filename} Version History on GitHub →</span>
         </a>
@@ -1626,17 +1626,17 @@ function showToast(message, type = 'success') {
   const container = document.getElementById('toast-container');
   const toast = document.createElement('div');
 
-  let bgClass = 'bg-slate-900 text-white border border-slate-700';
+  let bgClass = 'bg-white text-slate-900 border border-slate-200';
   let iconName = 'check-circle';
 
   if (type === 'success') {
-    bgClass = 'bg-emerald-950 text-emerald-200 border border-emerald-500/40';
+    bgClass = 'bg-emerald-50 text-emerald-900 border border-emerald-200';
     iconName = 'check-circle-2';
   } else if (type === 'error') {
-    bgClass = 'bg-rose-950 text-rose-200 border border-rose-500/40';
+    bgClass = 'bg-rose-50 text-rose-900 border border-rose-200';
     iconName = 'alert-octagon';
   } else if (type === 'info') {
-    bgClass = 'bg-blue-950 text-blue-200 border border-blue-500/40';
+    bgClass = 'bg-blue-50 text-blue-900 border border-blue-200';
     iconName = 'info';
   }
 
@@ -1679,7 +1679,7 @@ async function loadAdminBlogs() {
     }
     renderAdminBlogsList();
   } catch (err) {
-    container.innerHTML = `<div class="p-4 text-center text-xs text-rose-400">Error loading blogs: ${escapeHtml(err.message)}</div>`;
+    container.innerHTML = `<div class="p-4 text-center text-xs text-rose-600">Error loading blogs: ${escapeHtml(err.message)}</div>`;
   }
 }
 
@@ -1689,9 +1689,9 @@ function renderAdminBlogsList() {
 
   if (allAdminBlogs.length === 0) {
     container.innerHTML = `
-      <div class="p-10 text-center glass-card rounded-xl border border-curafy-border text-slate-400">
-        <i data-lucide="file-text" class="w-10 h-10 mx-auto text-slate-600 mb-2"></i>
-        <p class="font-semibold text-sm text-slate-300">No blog posts found</p>
+      <div class="p-10 text-center glass-card rounded-xl border border-slate-200 text-slate-500">
+        <i data-lucide="file-text" class="w-10 h-10 mx-auto text-slate-400 mb-2"></i>
+        <p class="font-semibold text-sm text-slate-700">No blog posts found</p>
         <p class="text-xs text-slate-500 mt-1">Click "Write New Blog Post" above to publish your first article.</p>
       </div>
     `;
@@ -1701,31 +1701,31 @@ function renderAdminBlogsList() {
 
   container.innerHTML = allAdminBlogs.map(b => {
     return `
-      <div class="glass-card p-4 rounded-xl border border-curafy-border flex flex-col md:flex-row items-start md:items-center justify-between gap-4 hover:border-slate-700 transition">
+      <div class="glass-card p-4 rounded-xl border border-slate-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 hover:border-blue-300 transition">
         <div class="flex items-center gap-3.5 min-w-0">
-          <div class="w-16 h-12 rounded-lg overflow-hidden bg-slate-900 shrink-0 border border-curafy-border">
+          <div class="w-16 h-12 rounded-lg overflow-hidden bg-slate-100 shrink-0 border border-slate-200">
             <img src="${escapeHtml(b.image || '')}" alt="${escapeHtml(b.title)}" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=400&q=80'">
           </div>
           <div class="min-w-0">
             <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-curafy-surface text-cyan-400 border border-curafy-border">${escapeHtml(b.category || 'General')}</span>
-              ${b.featured ? '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">★ Featured</span>' : ''}
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200">${escapeHtml(b.category || 'General')}</span>
+              ${b.featured ? '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200">★ Featured</span>' : ''}
               <span class="text-[11px] text-slate-500">${escapeHtml(b.date || '')}</span>
             </div>
-            <h4 class="font-bold text-sm text-white truncate mt-1">${escapeHtml(b.title)}</h4>
-            <div class="text-[11px] text-slate-400 font-mono truncate">slug: /blog-post.html?slug=${escapeHtml(b.slug)}</div>
+            <h4 class="font-bold text-sm text-slate-900 truncate mt-1">${escapeHtml(b.title)}</h4>
+            <div class="text-[11px] text-slate-500 font-mono truncate">slug: /blog-post.html?slug=${escapeHtml(b.slug)}</div>
           </div>
         </div>
 
         <div class="flex items-center gap-2 shrink-0 self-end md:self-center">
-          <a href="/blog-post.html?slug=${encodeURIComponent(b.slug)}" target="_blank" class="p-2 rounded-lg bg-curafy-card hover:bg-slate-800 text-slate-300 hover:text-cyan-400 text-xs transition" title="Preview Article">
+          <a href="/blog-post.html?slug=${encodeURIComponent(b.slug)}" target="_blank" class="p-2 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600 hover:text-blue-600 text-xs transition" title="Preview Article">
             <i data-lucide="eye" class="w-4 h-4"></i>
           </a>
-          <button type="button" onclick="openBlogEditorModal('${b.id}')" class="px-3 py-1.5 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/30 text-blue-300 hover:text-white font-semibold text-xs transition flex items-center gap-1 cursor-pointer">
+          <button type="button" onclick="openBlogEditorModal('${b.id}')" class="px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-700 font-semibold text-xs transition flex items-center gap-1 cursor-pointer">
             <i data-lucide="edit-2" class="w-3.5 h-3.5"></i>
             <span>Edit</span>
           </button>
-          <button type="button" onclick="deleteBlogPost('${b.id}')" class="p-2 rounded-lg bg-rose-950/40 hover:bg-rose-900/60 border border-rose-500/30 text-rose-300 hover:text-white text-xs transition cursor-pointer" title="Delete Article">
+          <button type="button" onclick="deleteBlogPost('${b.id}')" class="p-2 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs transition cursor-pointer" title="Delete Article">
             <i data-lucide="trash-2" class="w-4 h-4"></i>
           </button>
         </div>
