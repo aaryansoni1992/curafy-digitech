@@ -53,6 +53,20 @@ function getGithubToken() {
   return localStorage.getItem('curafy_github_token') || '';
 }
 
+function setGithubToken(token) {
+  if (token && token.trim()) {
+    localStorage.setItem('curafy_github_token', token.trim());
+  } else {
+    localStorage.removeItem('curafy_github_token');
+  }
+  updateGithubSyncHeaderStatus();
+}
+
+function clearGithubToken() {
+  localStorage.removeItem('curafy_github_token');
+  updateGithubSyncHeaderStatus();
+}
+
 // Decode Google JWT Credential
 function parseJwt(token) {
   try {
@@ -248,6 +262,7 @@ function renderAuthenticatedUI(user) {
   if (user.picture) {
     document.getElementById('user-avatar-img').src = user.picture;
   }
+  updateGithubSyncHeaderStatus();
   refreshIcons();
   fetchPages();
 }
@@ -1190,58 +1205,19 @@ async function saveActivePageChanges() {
       selectPage(activeIndex);
       fetchPages();
     } else {
-      // Live GitHub API Commit
-      let token = getGithubToken();
-      if (!token) {
-        token = prompt('Please enter your GitHub Personal Access Token to commit changes to the live site:\n(You can also save it in Security Settings)');
-        if (!token) {
-          throw new Error('GitHub token required to save changes to the live website.');
-        }
-        localStorage.setItem('curafy_github_token', token.trim());
-      }
-
-      // 1. Get current file sha from GitHub API
-      const fileInfoRes = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${page.filename}`, {
-        headers: {
-          'Authorization': `Bearer ${token}`,
-          'Accept': 'application/vnd.github.v3+json'
-        }
+      // Live GitHub API Commit (via guided modal if token missing/invalid)
+      const syncResult = await commitGithubFile({
+        filePath: page.filename,
+        getContent: (originalContent) => generateUpdatedHtml(originalContent, payload),
+        commitMessage: `seo: update metadata for ${page.filename} via Curafy SEO Admin`,
+        pendingRetry: () => saveActivePageChanges(),
+        getDownloadContent: () => generateUpdatedHtml(page.rawHtml || '', payload)
       });
 
-      if (!fileInfoRes.ok) {
-        const errJson = await fileInfoRes.json();
-        throw new Error(`GitHub API Error: ${errJson.message || fileInfoRes.statusText}`);
-      }
+      if (syncResult.cancelled) return;
 
-      const fileInfo = await fileInfoRes.json();
-      const currentSha = fileInfo.sha;
-      const originalContent = decodeURIComponent(escape(atob(fileInfo.content.replace(/\s/g, ''))));
-
-      // 2. Build updated HTML
-      const newHtml = generateUpdatedHtml(originalContent, payload);
-
-      // 3. Commit back to GitHub
-      const commitRes = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${page.filename}`, {
-        method: 'PUT',
-        headers: {
-          'Authorization': `Bearer ${token}`,
-          'Accept': 'application/vnd.github.v3+json',
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          message: `seo: update metadata for ${page.filename} via Curafy SEO Admin`,
-          content: btoa(unescape(encodeURIComponent(newHtml))),
-          sha: currentSha,
-          branch: REPO_BRANCH
-        })
-      });
-
-      if (!commitRes.ok) {
-        const commitErr = await commitRes.json();
-        throw new Error(`Commit failed: ${commitErr.message}`);
-      }
-
-      showToast(`✓ Successfully committed SEO updates for ${page.filename} to GitHub! GitHub Pages will update curafydigitech.com in ~45 seconds.`, 'success');
+      const newHtml = syncResult.newContent;
+      showToast(`✓ Successfully committed SEO updates for ${page.filename} to GitHub! Live site updates in ~45 seconds.`, 'success');
       page.rawHtml = newHtml;
       const updatedData = parseHtmlInBrowser(page.filename, newHtml);
       pagesData[activeIndex] = updatedData;
@@ -1459,27 +1435,15 @@ async function saveSitemapXml() {
       const json = await res.json();
       if (!json.success) throw new Error(json.error);
     } else {
-      const token = getGithubToken();
-      if (!token) throw new Error('GitHub token required to save live sitemap.xml.');
-      
-      const fileInfoRes = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/sitemap.xml`, {
-        headers: { 'Authorization': `Bearer ${token}` }
+      const syncResult = await commitGithubFile({
+        filePath: 'sitemap.xml',
+        allowCreate: true,
+        getContent: () => content,
+        commitMessage: 'seo: update sitemap.xml via Curafy SEO Admin',
+        pendingRetry: () => saveSitemapXml(),
+        getDownloadContent: () => content
       });
-      const currentSha = fileInfoRes.ok ? (await fileInfoRes.json()).sha : undefined;
-
-      await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/sitemap.xml`, {
-        method: 'PUT',
-        headers: {
-          'Authorization': `Bearer ${token}`,
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          message: 'seo: update sitemap.xml via Curafy SEO Admin',
-          content: btoa(unescape(encodeURIComponent(content))),
-          sha: currentSha,
-          branch: REPO_BRANCH
-        })
-      });
+      if (syncResult.cancelled) return;
     }
     showToast('sitemap.xml saved successfully!', 'success');
     closeSitemapModal();
@@ -1520,26 +1484,15 @@ async function saveRobotsTxt() {
       const json = await res.json();
       if (!json.success) throw new Error(json.error);
     } else {
-      const token = getGithubToken();
-      if (!token) throw new Error('GitHub token required to save robots.txt.');
-      const fileInfoRes = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/robots.txt`, {
-        headers: { 'Authorization': `Bearer ${token}` }
+      const syncResult = await commitGithubFile({
+        filePath: 'robots.txt',
+        allowCreate: true,
+        getContent: () => content,
+        commitMessage: 'seo: update robots.txt via Curafy SEO Admin',
+        pendingRetry: () => saveRobotsTxt(),
+        getDownloadContent: () => content
       });
-      const currentSha = fileInfoRes.ok ? (await fileInfoRes.json()).sha : undefined;
-
-      await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/robots.txt`, {
-        method: 'PUT',
-        headers: {
-          'Authorization': `Bearer ${token}`,
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          message: 'seo: update robots.txt via Curafy SEO Admin',
-          content: btoa(unescape(encodeURIComponent(content))),
-          sha: currentSha,
-          branch: REPO_BRANCH
-        })
-      });
+      if (syncResult.cancelled) return;
     }
     showToast('robots.txt saved successfully!', 'success');
     closeRobotsModal();
@@ -1862,6 +1815,7 @@ async function saveBlogPost() {
   }
 
   const todayStr = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  const prevBlogsSnapshot = JSON.parse(JSON.stringify(allAdminBlogs));
 
   if (featured) {
     allAdminBlogs.forEach(b => { b.featured = false; });
@@ -1909,36 +1863,18 @@ async function saveBlogPost() {
       const data = await res.json();
       if (!data.success) throw new Error(data.error || 'Server error');
     } else {
-      let token = getGithubToken();
-      if (!token) {
-        token = prompt('Enter your GitHub Personal Access Token to commit the new blog post to the live site:');
-        if (!token) throw new Error('GitHub Token required to commit live blog changes.');
-        setGithubToken(token);
-      }
-
-      const fileInfoRes = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/assets/data/blogs.json`, {
-        headers: { 'Authorization': `Bearer ${token}` }
+      const blogsJson = JSON.stringify(allAdminBlogs, null, 2);
+      const syncResult = await commitGithubFile({
+        filePath: 'assets/data/blogs.json',
+        allowCreate: true,
+        getContent: () => blogsJson,
+        commitMessage: `blog: publish/update article "${title}" via Curafy Admin`,
+        pendingRetry: () => saveBlogPost(),
+        getDownloadContent: () => blogsJson
       });
-      const fileInfo = await fileInfoRes.json();
-      const currentSha = fileInfoRes.ok ? fileInfo.sha : undefined;
-
-      const commitRes = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/assets/data/blogs.json`, {
-        method: 'PUT',
-        headers: {
-          'Authorization': `Bearer ${token}`,
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          message: `blog: publish/update article "${title}" via Curafy Admin`,
-          content: btoa(unescape(encodeURIComponent(JSON.stringify(allAdminBlogs, null, 2)))),
-          sha: currentSha,
-          branch: REPO_BRANCH
-        })
-      });
-
-      if (!commitRes.ok) {
-        const errJson = await commitRes.json();
-        throw new Error(errJson.message || 'GitHub commit failed');
+      if (syncResult.cancelled) {
+        allAdminBlogs = prevBlogsSnapshot;
+        return;
       }
     }
 
@@ -1946,6 +1882,7 @@ async function saveBlogPost() {
     closeBlogEditorModal();
     renderAdminBlogsList();
   } catch (err) {
+    allAdminBlogs = prevBlogsSnapshot;
     showToast(`Failed to publish blog: ${err.message}`, 'error');
   } finally {
     btn.disabled = false;
@@ -1954,11 +1891,12 @@ async function saveBlogPost() {
   }
 }
 
-async function deleteBlogPost(id) {
+async function deleteBlogPost(id, skipConfirm = false) {
   const post = allAdminBlogs.find(b => String(b.id) === String(id));
   if (!post) return;
-  if (!confirm(`Are you sure you want to permanently delete article "${post.title}"?`)) return;
+  if (!skipConfirm && !confirm(`Are you sure you want to permanently delete article "${post.title}"?`)) return;
 
+  const prevBlogsSnapshot = JSON.parse(JSON.stringify(allAdminBlogs));
   allAdminBlogs = allAdminBlogs.filter(b => String(b.id) !== String(id));
 
   try {
@@ -1969,32 +1907,278 @@ async function deleteBlogPost(id) {
         body: JSON.stringify({ blogs: allAdminBlogs })
       });
     } else {
-      const token = getGithubToken();
-      if (!token) throw new Error('GitHub token required.');
-      const fileInfoRes = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/assets/data/blogs.json`, {
-        headers: { 'Authorization': `Bearer ${token}` }
+      const blogsJson = JSON.stringify(allAdminBlogs, null, 2);
+      const syncResult = await commitGithubFile({
+        filePath: 'assets/data/blogs.json',
+        allowCreate: true,
+        getContent: () => blogsJson,
+        commitMessage: `blog: delete article "${post.title}" via Curafy Admin`,
+        pendingRetry: () => deleteBlogPost(id, true),
+        getDownloadContent: () => blogsJson
       });
-      const currentSha = fileInfoRes.ok ? (await fileInfoRes.json()).sha : undefined;
-
-      await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/assets/data/blogs.json`, {
-        method: 'PUT',
-        headers: {
-          'Authorization': `Bearer ${token}`,
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          message: `blog: delete article "${post.title}" via Curafy Admin`,
-          content: btoa(unescape(encodeURIComponent(JSON.stringify(allAdminBlogs, null, 2)))),
-          sha: currentSha,
-          branch: REPO_BRANCH
-        })
-      });
+      if (syncResult.cancelled) {
+        allAdminBlogs = prevBlogsSnapshot;
+        return;
+      }
     }
     showToast('Article deleted successfully!', 'info');
     renderAdminBlogsList();
   } catch (err) {
+    allAdminBlogs = prevBlogsSnapshot;
     showToast(`Delete failed: ${err.message}`, 'error');
   }
+}
+
+// --- GITHUB LIVE SYNC & GUIDED SETUP MODAL ---
+
+let pendingSyncOptions = null;
+
+function updateGithubSyncHeaderStatus() {
+  const btn = document.getElementById('btn-github-sync-status');
+  const label = document.getElementById('github-sync-label');
+  if (!btn || !label) return;
+
+  if (isLocalMode) {
+    btn.classList.add('hidden');
+    btn.classList.remove('sm:flex');
+    return;
+  }
+
+  const hasToken = Boolean(getGithubToken());
+  if (hasToken) {
+    btn.className = 'hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-xs font-semibold text-emerald-800 transition cursor-pointer';
+    btn.innerHTML = `<i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i><span id="github-sync-label">Live Sync On</span>`;
+  } else {
+    btn.className = 'hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-xs font-semibold text-amber-800 transition cursor-pointer';
+    btn.innerHTML = `<i data-lucide="key-round" class="w-3.5 h-3.5 text-amber-600"></i><span id="github-sync-label">Setup Live Save</span>`;
+  }
+  refreshIcons();
+}
+
+function showSyncModalAlert(msg, type = 'info') {
+  const box = document.getElementById('github-sync-alert');
+  if (!box) return;
+  if (!msg) {
+    box.classList.add('hidden');
+    return;
+  }
+  box.className = 'p-3 rounded-xl border text-xs';
+  if (type === 'error') {
+    box.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-800');
+  } else if (type === 'success') {
+    box.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-800');
+  } else {
+    box.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-900');
+  }
+  box.textContent = msg;
+}
+
+function openGithubSyncModal(options = {}) {
+  pendingSyncOptions = options;
+  const modal = document.getElementById('modal-github-sync');
+  const input = document.getElementById('sync-github-token-input');
+  const clearBtn = document.getElementById('btn-clear-sync-token');
+  const downloadBox = document.getElementById('github-sync-download-box');
+  const downloadLabel = document.getElementById('btn-download-pending-label');
+  const verifyLabel = document.getElementById('btn-verify-sync-label');
+
+  if (!modal || !input) return;
+
+  const existing = getGithubToken();
+  input.value = existing;
+  input.type = 'password';
+  document.getElementById('btn-toggle-token-vis').textContent = 'Show';
+
+  if (existing) {
+    clearBtn.classList.remove('hidden');
+  } else {
+    clearBtn.classList.add('hidden');
+  }
+
+  if (options.downloadFileName && typeof options.getDownloadContent === 'function') {
+    downloadBox.classList.remove('hidden');
+    downloadLabel.textContent = `Download Updated ${options.downloadFileName}`;
+  } else {
+    downloadBox.classList.add('hidden');
+  }
+
+  verifyLabel.textContent = options.pendingRetry ? 'Verify & Save + Apply Now' : 'Verify & Save Token';
+  showSyncModalAlert(options.alertMessage || '', options.alertType || 'info');
+
+  modal.classList.remove('hidden');
+  refreshIcons();
+  setTimeout(() => input.focus(), 100);
+}
+
+function closeGithubSyncModal() {
+  const modal = document.getElementById('modal-github-sync');
+  if (modal) modal.classList.add('hidden');
+  pendingSyncOptions = null;
+}
+
+function toggleSyncTokenVisibility() {
+  const input = document.getElementById('sync-github-token-input');
+  const btn = document.getElementById('btn-toggle-token-vis');
+  if (!input || !btn) return;
+  if (input.type === 'password') {
+    input.type = 'text';
+    btn.textContent = 'Hide';
+  } else {
+    input.type = 'password';
+    btn.textContent = 'Show';
+  }
+}
+
+async function verifyAndSaveGithubToken() {
+  const input = document.getElementById('sync-github-token-input');
+  const btn = document.getElementById('btn-verify-sync-token');
+  const token = (input ? input.value : '').trim();
+
+  if (!token) {
+    showSyncModalAlert('Please paste your GitHub Personal Access Token first.', 'error');
+    return;
+  }
+
+  const origHtml = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = `<i data-lucide="loader" class="w-4 h-4 animate-spin"></i><span>Verifying...</span>`;
+  refreshIcons();
+
+  try {
+    const res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}`, {
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        'Accept': 'application/vnd.github.v3+json'
+      }
+    });
+
+    if (!res.ok) {
+      const errJson = await res.json().catch(() => ({}));
+      throw new Error(errJson.message || `GitHub returned ${res.status}`);
+    }
+
+    const repoData = await res.json();
+    if (repoData.permissions && !repoData.permissions.push) {
+      throw new Error('This token does not have write ("repo") permission on curafy-digitech.');
+    }
+
+    setGithubToken(token);
+    const retryFn = pendingSyncOptions && pendingSyncOptions.pendingRetry;
+    closeGithubSyncModal();
+    showToast('✓ GitHub Live Sync connected & verified!', 'success');
+
+    if (typeof retryFn === 'function') {
+      await retryFn();
+    }
+  } catch (err) {
+    showSyncModalAlert(`Verification failed: ${err.message}`, 'error');
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = origHtml;
+    refreshIcons();
+  }
+}
+
+function clearGithubSyncToken() {
+  clearGithubToken();
+  document.getElementById('sync-github-token-input').value = '';
+  document.getElementById('btn-clear-sync-token').classList.add('hidden');
+  showSyncModalAlert('Disconnected saved GitHub token.', 'info');
+  showToast('GitHub token cleared from this browser', 'info');
+}
+
+function downloadPendingFile() {
+  if (!pendingSyncOptions || typeof pendingSyncOptions.getDownloadContent !== 'function') return;
+  const filename = pendingSyncOptions.downloadFileName || 'updated-file.html';
+  const content = pendingSyncOptions.getDownloadContent();
+  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast(`Downloaded ${filename}!`, 'success');
+}
+
+async function commitGithubFile({ filePath, allowCreate = false, getContent, commitMessage, pendingRetry, getDownloadContent }) {
+  const token = getGithubToken();
+  if (!token) {
+    openGithubSyncModal({
+      pendingRetry,
+      downloadFileName: filePath.split('/').pop(),
+      getDownloadContent,
+      alertMessage: 'Connect your GitHub token once to save directly to curafydigitech.com (or download the updated file below).',
+      alertType: 'info'
+    });
+    return { cancelled: true };
+  }
+
+  const fileInfoRes = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${filePath}`, {
+    headers: {
+      'Authorization': `Bearer ${token}`,
+      'Accept': 'application/vnd.github.v3+json'
+    }
+  });
+
+  if (fileInfoRes.status === 401 || fileInfoRes.status === 403) {
+    openGithubSyncModal({
+      pendingRetry,
+      downloadFileName: filePath.split('/').pop(),
+      getDownloadContent,
+      alertMessage: 'Your GitHub token expired or lacks "repo" permission. Please generate & paste a new token below.',
+      alertType: 'error'
+    });
+    return { cancelled: true };
+  }
+
+  let currentSha;
+  let originalContent = '';
+  if (fileInfoRes.ok) {
+    const fileInfo = await fileInfoRes.json();
+    currentSha = fileInfo.sha;
+    originalContent = decodeURIComponent(escape(atob(fileInfo.content.replace(/\s/g, ''))));
+  } else if (!allowCreate || fileInfoRes.status !== 404) {
+    const errJson = await fileInfoRes.json().catch(() => ({}));
+    throw new Error(`GitHub API Error: ${errJson.message || fileInfoRes.statusText}`);
+  }
+
+  const newContent = getContent(originalContent);
+  const commitRes = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${filePath}`, {
+    method: 'PUT',
+    headers: {
+      'Authorization': `Bearer ${token}`,
+      'Accept': 'application/vnd.github.v3+json',
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      message: commitMessage,
+      content: btoa(unescape(encodeURIComponent(newContent))),
+      sha: currentSha,
+      branch: REPO_BRANCH
+    })
+  });
+
+  if (commitRes.status === 401 || commitRes.status === 403) {
+    openGithubSyncModal({
+      pendingRetry,
+      downloadFileName: filePath.split('/').pop(),
+      getDownloadContent,
+      alertMessage: 'Your GitHub token lacks write ("repo") permission on this repository. Please update it below.',
+      alertType: 'error'
+    });
+    return { cancelled: true };
+  }
+
+  if (!commitRes.ok) {
+    const commitErr = await commitRes.json().catch(() => ({}));
+    throw new Error(`Commit failed: ${commitErr.message || commitRes.statusText}`);
+  }
+
+  updateGithubSyncHeaderStatus();
+  return { cancelled: false, newContent };
 }
 
 // Hook into tab switching: when tab-blogs is clicked, load blogs

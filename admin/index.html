@@ -42,7 +42,7 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <!-- Custom Styles -->
-  <link rel="stylesheet" href="./styles.css?v=2">
+  <link rel="stylesheet" href="./styles.css?v=3">
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col font-sans antialiased selection:bg-curafy-blue selection:text-white">
 
@@ -130,8 +130,11 @@
             </div>
 
             <div>
-              <label class="block text-[11px] text-slate-600 mb-1">GitHub Personal Access Token (For Live Saving):</label>
-              <input type="password" id="config-github-token" placeholder="ghp_... or gho_... (Required for live saving on GitHub Pages)" class="w-full px-2.5 py-1.5 rounded bg-white border border-slate-300 font-mono text-[11px] text-blue-700 focus:outline-none focus:border-blue-600">
+              <div class="flex items-center justify-between mb-1">
+                <label class="block text-[11px] text-slate-600">GitHub Personal Access Token (For Live Saving):</label>
+                <a href="https://github.com/settings/tokens/new?description=Curafy+SEO+Admin&scopes=repo" target="_blank" rel="noopener noreferrer" class="text-[10px] font-semibold text-blue-600 hover:underline">Get Token →</a>
+              </div>
+              <input type="password" id="config-github-token" placeholder="ghp_... or github_pat_... (Required for live saving)" class="w-full px-2.5 py-1.5 rounded bg-white border border-slate-300 font-mono text-[11px] text-blue-700 focus:outline-none focus:border-blue-600">
               <span class="text-[10px] text-slate-500">Stored safely in your browser localStorage</span>
             </div>
 
@@ -207,7 +210,12 @@
       </div>
 
       <!-- Action Tools & User Profile / Logout -->
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2.5">
+        <button id="btn-github-sync-status" onclick="openGithubSyncModal()" class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-xs font-semibold text-amber-800 transition cursor-pointer" title="Configure GitHub Live Sync">
+          <i data-lucide="key-round" class="w-3.5 h-3.5 text-amber-600"></i>
+          <span id="github-sync-label">Setup Live Save</span>
+        </button>
+
         <button onclick="openSitemapModal()" class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 transition cursor-pointer">
           <i data-lucide="map" class="w-4 h-4 text-blue-600"></i>
           <span>Sitemap</span>
@@ -1042,10 +1050,87 @@
   </div>
 
 
+  <!-- GitHub Live Sync / Save Options Modal -->
+  <div id="modal-github-sync" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center">
+            <i data-lucide="cloud-upload" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="font-heading font-bold text-sm text-slate-900">Live Website Sync Setup</h3>
+            <p class="text-[11px] text-slate-500">One-time connection to publish edits directly to curafydigitech.com</p>
+          </div>
+        </div>
+        <button onclick="closeGithubSyncModal()" class="text-slate-400 hover:text-slate-800 p-1 rounded-lg cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5 text-xs">
+        <div id="github-sync-alert" class="hidden p-3 rounded-xl border text-xs"></div>
+
+        <!-- 3-Step One-Time Setup Guide -->
+        <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-200 space-y-3">
+          <div class="font-semibold text-blue-900 flex items-center justify-between">
+            <span>Step 1: Generate a 1-Click GitHub Token</span>
+            <span class="px-2 py-0.5 rounded-full bg-white text-blue-700 border border-blue-200 text-[10px]">Takes 20 sec</span>
+          </div>
+          <ol class="list-decimal pl-4 space-y-1 text-slate-700 text-[11px] leading-relaxed">
+            <li>Click the button below while signed into your GitHub account (<code class="font-mono text-blue-700">aaryansoni1992</code>).</li>
+            <li>Scroll down and click the green <strong>"Generate token"</strong> button (permission <code class="font-mono bg-white px-1 rounded border border-blue-200">repo</code> is already pre-selected).</li>
+            <li>Copy the generated <code class="font-mono text-blue-700">ghp_...</code> token and paste it below once — your browser saves it safely!</li>
+          </ol>
+          <a href="https://github.com/settings/tokens/new?description=Curafy+SEO+Admin&scopes=repo" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs transition shadow-sm">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            <span>Open GitHub Token Generator →</span>
+          </a>
+        </div>
+
+        <!-- Token Input Form -->
+        <div class="space-y-2">
+          <label for="sync-github-token-input" class="block font-semibold text-slate-800">Step 2: Paste GitHub Personal Access Token *</label>
+          <div class="relative flex items-center gap-2">
+            <input type="password" id="sync-github-token-input" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx or github_pat_..." class="w-full px-3.5 py-2.5 pr-16 rounded-lg bg-slate-50 border border-slate-300 font-mono text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 focus:bg-white transition">
+            <button type="button" onclick="toggleSyncTokenVisibility()" class="absolute right-2.5 text-[11px] font-semibold text-slate-500 hover:text-slate-800 cursor-pointer" id="btn-toggle-token-vis">Show</button>
+          </div>
+          <p class="text-[11px] text-slate-500">Stored privately in this browser's <code class="font-mono">localStorage</code> only — never shared publicly.</p>
+        </div>
+
+        <!-- Token-Free Alternative -->
+        <div id="github-sync-download-box" class="hidden p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="font-semibold text-slate-800 flex items-center gap-1.5">
+            <i data-lucide="download" class="w-4 h-4 text-emerald-600"></i>
+            <span>No Token? Download Updated File Instantly</span>
+          </div>
+          <p class="text-[11px] text-slate-600">You can download your edited file right now without a token, or run <code class="font-mono bg-white px-1.5 py-0.5 rounded border border-slate-200">npm run admin</code> locally for direct saving.</p>
+          <button type="button" onclick="downloadPendingFile()" class="w-full py-2 px-3 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 font-semibold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
+            <i data-lucide="file-down" class="w-3.5 h-3.5 text-emerald-600"></i>
+            <span id="btn-download-pending-label">Download Updated File</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="px-6 py-3.5 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
+        <button type="button" onclick="clearGithubSyncToken()" id="btn-clear-sync-token" class="hidden text-xs font-semibold text-rose-600 hover:underline cursor-pointer">
+          Disconnect Token
+        </button>
+        <div class="flex items-center gap-2 ml-auto">
+          <button type="button" onclick="closeGithubSyncModal()" class="px-4 py-2 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-xs text-slate-700 font-semibold transition cursor-pointer">Cancel</button>
+          <button type="button" onclick="verifyAndSaveGithubToken()" id="btn-verify-sync-token" class="px-4 py-2 rounded-lg bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-xs text-white font-semibold flex items-center gap-1.5 shadow-md transition cursor-pointer">
+            <i data-lucide="check-circle" class="w-4 h-4"></i>
+            <span id="btn-verify-sync-label">Verify &amp; Save</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification Container -->
   <div id="toast-container"></div>
 
   <!-- Application Logic -->
-  <script src="./app.js?v=2"></script>
+  <script src="./app.js?v=3"></script>
 </body>
 </html>
