@@ -910,7 +910,8 @@ function renderKeywordChips(keywordsStr) {
 }
 
 function checkKeywordPlacement(keywordsStr, title, desc, page) {
-  const firstKw = keywordsStr.split(',')[0]?.trim().toLowerCase();
+  const allKws = keywordsStr.split(',').map(k => k.trim().toLowerCase()).filter(Boolean);
+  const firstKw = allKws[0] || '';
   const kwTitleEl = document.getElementById('kw-check-title');
   const kwDescEl = document.getElementById('kw-check-desc');
   const kwH1El = document.getElementById('kw-check-h1');
@@ -924,19 +925,36 @@ function checkKeywordPlacement(keywordsStr, title, desc, page) {
     return;
   }
 
-  kwTitleEl.textContent = title.toLowerCase().includes(firstKw) ? '✓ Present' : '✕ Missing';
-  kwTitleEl.className = title.toLowerCase().includes(firstKw) ? 'font-semibold text-emerald-600' : 'font-semibold text-rose-600';
+  const matchesText = (haystack, phrase) => {
+    const clean = (haystack || '').toLowerCase();
+    if (clean.includes(phrase)) return true;
+    const words = phrase.split(/\s+/).filter(w => w.length >= 3);
+    return words.length > 1 && words.every(w => clean.includes(w));
+  };
 
-  kwDescEl.textContent = desc.toLowerCase().includes(firstKw) ? '✓ Present' : '✕ Missing';
-  kwDescEl.className = desc.toLowerCase().includes(firstKw) ? 'font-semibold text-emerald-600' : 'font-semibold text-rose-600';
+  const titleMatched = matchesText(title, firstKw);
+  kwTitleEl.textContent = titleMatched ? '✓ Present' : '✕ Missing';
+  kwTitleEl.className = titleMatched ? 'font-semibold text-emerald-600' : 'font-semibold text-rose-600';
 
-  const h1 = page && page.contentAnalysis && page.contentAnalysis.h1s && page.contentAnalysis.h1s[0] ? page.contentAnalysis.h1s[0].toLowerCase() : '';
-  kwH1El.textContent = h1.includes(firstKw) ? '✓ Present' : '✕ Missing';
-  kwH1El.className = h1.includes(firstKw) ? 'font-semibold text-emerald-600' : 'font-semibold text-rose-600';
+  const descMatched = matchesText(desc, firstKw);
+  kwDescEl.textContent = descMatched ? '✓ Present' : '✕ Missing';
+  kwDescEl.className = descMatched ? 'font-semibold text-emerald-600' : 'font-semibold text-rose-600';
 
-  const slug = page ? page.filename.toLowerCase() : '';
-  kwUrlEl.textContent = slug.includes(firstKw.replace(/\s+/g, '-')) ? '✓ Present' : '✕ Missing';
-  kwUrlEl.className = slug.includes(firstKw.replace(/\s+/g, '-')) ? 'font-semibold text-emerald-600' : 'font-semibold text-slate-500';
+  const h1 = page && page.contentAnalysis && page.contentAnalysis.h1s && page.contentAnalysis.h1s[0] ? page.contentAnalysis.h1s[0] : '';
+  const h1Matched = matchesText(h1, firstKw);
+  kwH1El.textContent = h1Matched ? '✓ Present' : '✕ Missing';
+  kwH1El.className = h1Matched ? 'font-semibold text-emerald-600' : 'font-semibold text-rose-600';
+
+  const filename = page ? page.filename.toLowerCase() : '';
+  if (filename === 'index.html') {
+    kwUrlEl.textContent = '✓ Root Domain (/)';
+    kwUrlEl.className = 'font-semibold text-emerald-600';
+  } else {
+    const slugTokens = allKws.flatMap(k => [k.replace(/\s+/g, '-'), ...k.split(/\s+/).filter(w => w.length >= 4)]);
+    const slugMatched = slugTokens.some(tok => filename.includes(tok));
+    kwUrlEl.textContent = slugMatched ? '✓ Present' : '✕ Missing';
+    kwUrlEl.className = slugMatched ? 'font-semibold text-emerald-600' : 'font-semibold text-rose-600';
+  }
 }
 
 function renderPageAudit(page) {
