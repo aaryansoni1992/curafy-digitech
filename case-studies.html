@@ -34,18 +34,11 @@
   <link rel="icon" type="image/png" href="assets/images/favicon.png?v=3">
   <link rel="apple-touch-icon" href="assets/images/curafy-logo-mark.png?v=3">
 
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-MVQDXCQV');</script>
-  <!-- End Google Tag Manager -->
-
-  <!-- Preconnect to Google Fonts for ultra-fast font loading -->
+  <!-- Preconnect to Google Fonts (Non-Blocking Async CSS) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"></noscript>
 
   <!-- Precompiled Minified Tailwind CSS (Instant Non-Blocking Rendering) -->
   <link rel="stylesheet" href="assets/css/tailwind.min.css">
@@ -56,23 +49,37 @@
   <!-- Lucide Icons CDN (Deferred) -->
   <script src="https://unpkg.com/lucide@latest" defer></script>
 
-  <!-- Meta Pixel Code -->
+  <!-- Deferred Google Tag Manager & Meta Pixel (High Performance Idle Loading) -->
   <script>
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '1101242505834988');
-    fbq('track', 'PageView');
+    function loadAnalytics() {
+      if (window._analyticsLoaded) return;
+      window._analyticsLoaded = true;
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-MVQDXCQV');
+
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '1101242505834988');
+      fbq('track', 'PageView');
+    }
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(loadAnalytics, { timeout: 2500 });
+    } else {
+      window.addEventListener('load', function() { setTimeout(loadAnalytics, 1500); });
+    }
   </script>
-  <noscript><img height="1" width="1" style="display:none"
+  <noscript><img height="1" width="1" style="display:none" alt=""
     src="https://www.facebook.com/tr?id=1101242505834988&ev=PageView&noscript=1"
   /></noscript>
-  <!-- End Meta Pixel Code -->
 </head>
 
 <body class="bg-white text-slate-700 antialiased selection:bg-blue-600 selection:text-white bg-grid-pattern relative">
@@ -84,8 +91,8 @@
   <!-- Ambient Cursor Glow for Desktop -->
   <div id="ambient-cursor-glow" class="pointer-events-none fixed top-0 left-0 w-[550px] h-[550px] rounded-full bg-gradient-to-tr from-blue-400/10 via-indigo-400/8 to-sky-300/10 blur-[120px] z-0 hidden lg:block"></div>
 
-  <!-- Background Ambient Glow Orbs -->
-  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+  <!-- Background Ambient Glow Orbs (Desktop Only for Smooth Mobile FPS) -->
+  <div class="hidden lg:block fixed inset-0 pointer-events-none overflow-hidden z-0">
     <div class="absolute -top-32 left-1/4 w-[650px] h-[650px] bg-blue-300/15 rounded-full blur-[160px] animate-orb-1"></div>
     <div class="absolute top-1/3 -right-40 w-[600px] h-[600px] bg-indigo-200/15 rounded-full blur-[160px] animate-orb-2"></div>
     <div class="absolute bottom-10 -left-40 w-[550px] h-[550px] bg-sky-200/15 rounded-full blur-[140px] animate-orb-1"></div>
@@ -475,6 +482,6 @@
 
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/interactions.js" defer></script>
-  <script>lucide.createIcons();</script>
+  <script>document.addEventListener('DOMContentLoaded', function(){ if(window.lucide) lucide.createIcons(); });</script>
 </body>
 </html>

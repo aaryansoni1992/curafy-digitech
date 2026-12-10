@@ -34,18 +34,12 @@
   <link rel="icon" type="image/png" href="assets/images/favicon.png?v=3">
   <link rel="apple-touch-icon" href="assets/images/curafy-logo-mark.png?v=3">
 
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-MVQDXCQV');</script>
-  <!-- End Google Tag Manager -->
-
-  <!-- Preconnect to Google Fonts for ultra-fast font loading -->
+  <!-- Preload Hero LCP Image & Preconnect Google Fonts (Non-Blocking Async CSS) -->
+  <link rel="preload" as="image" href="assets/images/hero-handshake-bg.jpg?v=2" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"></noscript>
 
   <!-- Precompiled Minified Tailwind CSS (Instant Non-Blocking Rendering) -->
   <link rel="stylesheet" href="assets/css/tailwind.min.css">
@@ -56,23 +50,37 @@
   <!-- Lucide Icons CDN (Deferred) -->
   <script src="https://unpkg.com/lucide@latest" defer></script>
 
-  <!-- Meta Pixel Code -->
+  <!-- Deferred Google Tag Manager & Meta Pixel (High Performance Idle Loading) -->
   <script>
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '1101242505834988');
-    fbq('track', 'PageView');
+    function loadAnalytics() {
+      if (window._analyticsLoaded) return;
+      window._analyticsLoaded = true;
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-MVQDXCQV');
+
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '1101242505834988');
+      fbq('track', 'PageView');
+    }
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(loadAnalytics, { timeout: 2500 });
+    } else {
+      window.addEventListener('load', function() { setTimeout(loadAnalytics, 1500); });
+    }
   </script>
-  <noscript><img height="1" width="1" style="display:none"
+  <noscript><img height="1" width="1" style="display:none" alt=""
     src="https://www.facebook.com/tr?id=1101242505834988&ev=PageView&noscript=1"
   /></noscript>
-  <!-- End Meta Pixel Code -->
 
   <style>
     /* High conversion landing page specific tweaks */
@@ -182,14 +190,14 @@
        HERO SECTION: 2-COLUMN HIGH-CONVERSION SPLIT
        ======================================================== -->
   <main class="relative z-10">
-    <section class="relative pt-8 pb-16 md:pt-14 md:pb-24 overflow-hidden border-b border-slate-200 bg-cover bg-center bg-no-repeat" style="background-image: url('assets/images/hero-handshake-bg.jpg');">
+    <section class="relative pt-8 pb-16 md:pt-14 md:pb-24 overflow-hidden border-b border-slate-200">
       
-      <!-- Vivid Background Image: Business Handshake & City Architecture (User Uploaded) -->
+      <!-- Vivid Background Image: Business Handshake & Digital Marketing Visual (User Uploaded) -->
       <div class="absolute inset-0 pointer-events-none z-0">
-        <img src="assets/images/hero-handshake-bg.jpg" alt="Curafy Business Partnership & Growth" class="w-full h-full object-cover object-center">
-        <!-- Subtle Gentle Overlay: Soft readability on left text while keeping handshake & city in center/right 100% clear -->
-        <div class="absolute inset-0 bg-gradient-to-r from-white/80 via-white/35 to-transparent"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-white/60 via-transparent to-white/40"></div>
+        <img src="assets/images/hero-handshake-bg.jpg?v=2" alt="Curafy Business Partnership & Growth" width="1024" height="415" fetchpriority="high" decoding="async" class="w-full h-full object-cover object-center">
+        <!-- Subtle Gentle Overlay: Soft readability on left text while keeping handshake & digital visuals crisp -->
+        <div class="absolute inset-0 bg-gradient-to-r from-white/75 via-white/25 to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-white/35 via-transparent to-white/20"></div>
       </div>
 
       <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1060,7 +1068,7 @@
         <!-- Logo -->
         <div class="flex items-center gap-3">
           <a href="index.html" class="inline-block p-2.5 sm:p-3 rounded-xl bg-white shadow-xs" aria-label="Curafy Digitech - Back to top">
-            <img src="assets/images/logo.png?v=3" alt="Curafy Digitech Logo" class="h-10 sm:h-11 w-auto">
+            <img src="assets/images/logo.png?v=4" alt="Curafy Digitech Logo" width="128" height="48" loading="lazy" decoding="async" class="h-10 sm:h-11 w-auto">
           </a>
           <span class="text-slate-500 text-xs font-medium hidden sm:inline">| Performance Growth &amp; Telemetry Lab</span>
         </div>
@@ -1134,10 +1142,12 @@
   <!-- Main Scripts -->
   <script src="assets/js/main.js" defer></script>
   <script>
-    // Initialize Icons
-    if (typeof lucide !== 'undefined') {
-      lucide.createIcons();
-    }
+    // Initialize Icons safely after deferred Lucide loads
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    });
 
     // FAQ Accordion Toggle
     document.querySelectorAll('.faq-toggle').forEach(button => {

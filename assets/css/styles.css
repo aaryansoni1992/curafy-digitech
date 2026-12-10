@@ -52,6 +52,7 @@ h1, h2, h3, h4, .font-heading {
 
 /* Crisp Clean Scrollbar */
 html {
+  overflow-x: hidden;
   overflow-y: scroll;
   scrollbar-width: thin;
   scrollbar-color: #2563EB #F1F5F9;
@@ -488,6 +489,12 @@ button, a, input, select, textarea {
 
 /* Mobile Screen Specific Optimizations (< 1024px) */
 @media (max-width: 1023px) {
+  /* Disable heavy background orb animations on mobile GPUs for 60fps scrolling */
+  .animate-orb-1,
+  .animate-orb-2 {
+    animation: none !important;
+  }
+
   /* Prevent content collision with fixed bottom dock */
   body {
     padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)) !important;
