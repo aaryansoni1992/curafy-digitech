@@ -21,6 +21,11 @@ window.closeModal = function (modalId) {
   if (!modal) return;
   modal.classList.add('hidden');
   document.body.style.overflow = '';
+  if (modalId === 'welcome-query-modal') {
+    try {
+      sessionStorage.setItem('curafy_welcome_popup_seen', '1');
+    } catch (e) {}
+  }
 };
 
 window.openServiceModal = function (serviceValue, ctaGoal) {
@@ -135,9 +140,22 @@ window.selectServiceForEnquiry = function (serviceValue) {
 
 // Global Toast Notification Helper
 window.showToast = function (message, type = 'success') {
-  const toast = document.getElementById('notification-toast');
-  const toastMsg = document.getElementById('toast-message');
-  if (!toast || !toastMsg) return;
+  let toast = document.getElementById('notification-toast');
+  let toastMsg = document.getElementById('toast-message');
+
+  if (!toast || !toastMsg) {
+    toast = document.createElement('div');
+    toast.id = 'notification-toast';
+    toast.className = 'fixed top-6 right-6 z-[9999] -translate-y-12 opacity-0 pointer-events-none transition-all duration-300 max-w-sm';
+    toast.innerHTML = `
+      <div class="p-4 rounded-xl border border-blue-200 shadow-2xl flex items-center gap-3 bg-white">
+        <div class="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 shrink-0 font-bold">&#10003;</div>
+        <p id="toast-message" class="text-xs text-slate-900 font-medium leading-snug"></p>
+      </div>
+    `;
+    document.body.appendChild(toast);
+    toastMsg = document.getElementById('toast-message');
+  }
 
   toastMsg.textContent = message;
   toast.classList.remove('-translate-y-12', 'translate-y-24', 'opacity-0', 'pointer-events-none');
@@ -161,6 +179,114 @@ window.openDirectInquiry = function () {
 window.openDirectCall = window.openDirectInquiry; // Backward compatibility alias
 
 document.addEventListener('DOMContentLoaded', () => {
+
+  // 1. Auto-Inject Welcome Client Query Popup (Opens after 5 seconds)
+  const pathLower = window.location.pathname.toLowerCase();
+  const skipWelcomePopup = pathLower.includes('thank-you') || pathLower.includes('contact') || pathLower.includes('/admin');
+
+  if (!skipWelcomePopup && !document.getElementById('welcome-query-modal')) {
+    const popupWrapper = document.createElement('div');
+    popupWrapper.id = 'welcome-query-modal';
+    popupWrapper.className = 'modal-overlay hidden fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 overflow-y-auto';
+    popupWrapper.innerHTML = `
+      <div class="modal-box w-full max-w-lg rounded-2xl p-6 sm:p-7 relative shadow-2xl my-6 bg-white border border-slate-200">
+        <button type="button" data-close-modal class="absolute top-4 right-4 w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-800 hover:bg-slate-100 transition cursor-pointer" aria-label="Close Query Popup">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+
+        <div class="space-y-1.5 mb-5 pr-8">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-[10px] font-bold font-heading">
+            <span class="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse"></span>
+            Free Growth Query &amp; Callback
+          </span>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 font-heading leading-snug">
+            Tell Us Your Business Query
+          </h3>
+          <p class="text-xs text-slate-500">
+            Share your requirement below — our strategy team will connect with you promptly.
+          </p>
+        </div>
+
+        <form id="welcome-query-form" data-lead-form data-target-email="sonu.curafydiigitech@gmail.com" data-cc-email="info@curafydigitech.com,sonu@curafydigitech.com" action="https://formsubmit.co/sonu.curafydiigitech@gmail.com" method="POST" class="space-y-3.5 text-xs">
+          <input type="hidden" name="_subject" value="New Client Query Popup - Curafy Digitech">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_cc" value="info@curafydigitech.com,sonu@curafydigitech.com">
+          <input type="hidden" name="_next" value="thank-you.html">
+
+          <div>
+            <label for="wq-name" class="block font-semibold text-slate-700 mb-1">Your Full Name *</label>
+            <input type="text" id="wq-name" name="name" autocomplete="name" required placeholder="e.g. Rahul Sharma" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600">
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="wq-phone" class="block font-semibold text-slate-700 mb-1">Phone / WhatsApp *</label>
+              <input type="tel" id="wq-phone" name="phone" inputmode="tel" autocomplete="tel" required placeholder="+91 XXXXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600">
+            </div>
+            <div>
+              <label for="wq-email" class="block font-semibold text-slate-700 mb-1">Email Address *</label>
+              <input type="email" id="wq-email" name="email" inputmode="email" autocomplete="email" required placeholder="name@business.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600">
+            </div>
+          </div>
+
+          <div>
+            <label for="wq-service" class="block font-semibold text-slate-700 mb-1">Service / Requirement *</label>
+            <select id="wq-service" name="service" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 bg-white focus:outline-none focus:border-blue-600">
+              <option value="Digital Marketing & Lead Generation">Digital Marketing &amp; Lead Generation</option>
+              <option value="Performance Marketing">Performance Marketing (Meta &amp; Google Ads)</option>
+              <option value="Social Media Marketing">Social Media Marketing</option>
+              <option value="SEO & Local Maps">SEO &amp; Local Maps</option>
+              <option value="Website Development">Website Development</option>
+              <option value="WhatsApp Marketing">WhatsApp Marketing</option>
+              <optgroup label="Outdoor, Transit &amp; Offline Media">
+                <option value="Billboard Advertising">Billboard Ad</option>
+                <option value="FM Radio Advertising">FM Radio Ad</option>
+                <option value="Metro Station Advertising">Ad on Metro Station</option>
+                <option value="Bus Stand Advertising">Ad on Bus Stand</option>
+                <option value="Railway Station Advertising">Ad on Railway Station</option>
+                <option value="Auto & E-Rickshaw Advertising">Ad on Auto-Rickshaw &amp; E-Rickshaw</option>
+                <option value="Metro Pillar Advertising">Ad on Metro Pillar</option>
+                <option value="Electricity Pole Advertising">Ad on Electricity Pole</option>
+                <option value="Wall Painting Advertising">Ad on Wall Paint</option>
+                <option value="Event Sponsorship">Event Sponsorship</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div>
+            <label for="wq-query" class="block font-semibold text-slate-700 mb-1">Your Query / Message *</label>
+            <textarea id="wq-query" name="query" rows="3" required placeholder="Briefly write what you are looking for..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 resize-none"></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary-gradient shimmer-btn w-full py-3.5 rounded-xl font-bold text-sm text-white shadow-lg flex items-center justify-center gap-2 cursor-pointer min-h-[48px]">
+            <span>Submit Query</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+
+          <p class="text-[11px] text-center text-slate-400 pt-1">
+            100% Confidential &bull; Instant confirmation upon submission
+          </p>
+        </form>
+      </div>
+    `;
+    document.body.appendChild(popupWrapper);
+
+    // Open automatically after 5 seconds if not already dismissed/submitted this session
+    let alreadySeen = false;
+    try {
+      alreadySeen = sessionStorage.getItem('curafy_welcome_popup_seen') === '1';
+    } catch (e) {}
+
+    if (!alreadySeen) {
+      setTimeout(() => {
+        const anyModalOpen = document.querySelector('.modal-overlay:not(.hidden)');
+        if (!anyModalOpen) {
+          window.openModal('welcome-query-modal');
+        }
+      }, 5000);
+    }
+  }
 
   // 2. Modal Close Buttons (Data attribute & Backdrop click)
   document.querySelectorAll('[data-close-modal]').forEach(btn => {
@@ -291,6 +417,9 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
+      const targetEmail = form.getAttribute('data-target-email') || TARGET_LEAD_EMAIL;
+      const ccEmail = form.getAttribute('data-cc-email') || CC_LEAD_EMAIL;
+
       const submitBtn = form.querySelector('button[type="submit"]');
       const originalContent = submitBtn ? submitBtn.innerHTML : 'Submit';
 
@@ -300,7 +429,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-          </svg> Routing Inquiry to ${TARGET_LEAD_EMAIL}...
+          </svg> Submitting Your Query...
         `;
       }
 
@@ -313,12 +442,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Metadata for clean email formatting
       const formIdentifier = form.id || 'Website Inquiry Form';
-      payload['_subject'] = `New Growth / Consultation Inquiry (${formIdentifier})`;
+      payload['_subject'] = form.querySelector('input[name="_subject"]')?.value || `New Growth / Consultation Inquiry (${formIdentifier})`;
       payload['_template'] = 'table';
       payload['_captcha'] = 'false';
-      payload['_cc'] = CC_LEAD_EMAIL;
+      payload['_cc'] = ccEmail;
       payload['Submitted_From_Page'] = window.location.href;
       payload['Submission_Time'] = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+
+      if (form.id === 'welcome-query-form') {
+        try {
+          sessionStorage.setItem('curafy_welcome_popup_seen', '1');
+        } catch (err) {}
+      }
 
       // Local storage backup so leads are never lost
       try {
@@ -349,9 +484,9 @@ document.addEventListener('DOMContentLoaded', () => {
         console.warn('Meta Pixel tracking error:', fbqErr);
       }
 
-      // Send to info@curafydigitech.com via FormSubmit AJAX API
+      // Send via FormSubmit AJAX API
       try {
-        const response = await fetch(`https://formsubmit.co/ajax/${TARGET_LEAD_EMAIL}`, {
+        const response = await fetch(`https://formsubmit.co/ajax/${targetEmail}`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -361,14 +496,13 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         if (response.ok) {
-          window.showToast(`🚀 Consultation inquiry sent! Details delivered to ${TARGET_LEAD_EMAIL}`, 'success');
+          window.showToast(`🚀 Query submitted successfully! Details sent to ${targetEmail}`, 'success');
         } else {
-          // If first-time activation confirmation is triggered by FormSubmit
-          window.showToast(`🚀 Consultation inquiry received! Details routed to ${TARGET_LEAD_EMAIL}`, 'success');
+          window.showToast(`🚀 Query received! Routing details to ${targetEmail}`, 'success');
         }
       } catch (networkErr) {
         console.warn('Network dispatch fallback:', networkErr);
-        window.showToast(`🚀 Consultation inquiry saved! Details routed to ${TARGET_LEAD_EMAIL}`, 'success');
+        window.showToast(`🚀 Query saved! Details routed to ${targetEmail}`, 'success');
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
