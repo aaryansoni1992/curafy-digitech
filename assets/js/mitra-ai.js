@@ -18,7 +18,8 @@
   };
 
   const TARGET_EMAIL = 'info@curafydigitech.com';
-  const CC_EMAIL = 'sonu@curafydigitech.com';
+  const LEAD_DISPATCH_EMAIL = 'sonu.curafydigitech@gmail.com';
+  const CC_EMAIL = 'info@curafydigitech.com,sonu@curafydigitech.com';
 
   // Comprehensive Knowledge Base
   const KNOWLEDGE = {
@@ -787,7 +788,7 @@
           Our senior director has received your message and contact information (<span class="text-cyan-300 font-mono">${contactInfo}</span>). We will review your requirements and respond back <strong>within 2 hours</strong>!
         </p>
         <p class="text-[10px] text-slate-400">
-          Copy dispatched to: <span class="font-mono text-cyan-400">${TARGET_EMAIL}</span>
+          Copy dispatched to: <span class="font-mono text-cyan-400">${LEAD_DISPATCH_EMAIL}</span>
         </p>
       </div>
     `;
@@ -847,7 +848,7 @@
         Page_URL: window.location.href
       };
 
-      await fetch(`https://formsubmit.co/ajax/${TARGET_EMAIL}`, {
+      await fetch(`https://formsubmit.co/ajax/${LEAD_DISPATCH_EMAIL}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(body)

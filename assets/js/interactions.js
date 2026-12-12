@@ -402,8 +402,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // 6. Interactive Lead Capture Forms (Consultation Modal, Audit Modal, Contact Form)
-  const TARGET_LEAD_EMAIL = 'info@curafydigitech.com';
-  const CC_LEAD_EMAIL = 'sonu@curafydigitech.com';
+  const TARGET_LEAD_EMAIL = 'sonu.curafydigitech@gmail.com';
+  const CC_LEAD_EMAIL = 'info@curafydigitech.com,sonu@curafydigitech.com';
   const leadForms = document.querySelectorAll('form[data-lead-form]');
 
   leadForms.forEach(form => {
