@@ -212,7 +212,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_captcha" value="false">
           <input type="hidden" name="_cc" value="info@curafydigitech.com,sonu@curafydigitech.com">
-          <input type="hidden" name="_next" value="thank-you.html">
+          <input type="hidden" name="_next" value="https://curafydigitech.com/thank-you.html">
 
           <div>
             <label for="wq-name" class="block font-semibold text-slate-700 mb-1">Your Full Name *</label>
@@ -439,6 +439,7 @@ document.addEventListener('DOMContentLoaded', () => {
       formData.forEach((value, key) => {
         payload[key] = value;
       });
+      delete payload['_next'];
 
       // Metadata for clean email formatting
       const formIdentifier = form.id || 'Website Inquiry Form';
@@ -446,6 +447,7 @@ document.addEventListener('DOMContentLoaded', () => {
       payload['_template'] = 'table';
       payload['_captcha'] = 'false';
       payload['_cc'] = ccEmail;
+      payload['_url'] = window.location.href;
       payload['Submitted_From_Page'] = window.location.href;
       payload['Submission_Time'] = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
 
@@ -485,6 +487,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       // Send via FormSubmit AJAX API
+      let redirectDelay = 500;
       try {
         const response = await fetch(`https://formsubmit.co/ajax/${targetEmail}`, {
           method: 'POST',
@@ -495,9 +498,18 @@ document.addEventListener('DOMContentLoaded', () => {
           body: JSON.stringify(payload)
         });
 
-        if (response.ok) {
+        const result = await response.json().catch(() => null);
+        const isApiSuccess = response.ok && result && (result.success === true || result.success === 'true');
+        const apiMessage = (result && result.message) ? String(result.message) : '';
+
+        if (isApiSuccess) {
           window.showToast(`🚀 Query submitted successfully! Details sent to ${targetEmail}`, 'success');
+        } else if (/activation/i.test(apiMessage)) {
+          console.warn('FormSubmit activation required:', apiMessage);
+          window.showToast(`Activation email sent to ${targetEmail} — please click "Activate Form" in Inbox/Spam.`, 'error');
+          redirectDelay = 2500;
         } else {
+          console.warn('FormSubmit non-success response:', response.status, result);
           window.showToast(`🚀 Query received! Routing details to ${targetEmail}`, 'success');
         }
       } catch (networkErr) {
@@ -519,7 +531,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Redirect to Thank You confirmation page
         setTimeout(() => {
           window.location.href = 'thank-you.html';
-        }, 500);
+        }, redirectDelay);
       }
     });
   });
