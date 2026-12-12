@@ -207,7 +207,7 @@ document.addEventListener('DOMContentLoaded', () => {
           </p>
         </div>
 
-        <form id="welcome-query-form" data-lead-form data-target-email="sonu.curafydiigitech@gmail.com" data-cc-email="info@curafydigitech.com,sonu@curafydigitech.com" action="https://formsubmit.co/sonu.curafydiigitech@gmail.com" method="POST" class="space-y-3.5 text-xs">
+        <form id="welcome-query-form" data-lead-form data-target-email="sonu.curafydigitech@gmail.com" data-cc-email="info@curafydigitech.com,sonu@curafydigitech.com" action="https://formsubmit.co/sonu.curafydigitech@gmail.com" method="POST" class="space-y-3.5 text-xs">
           <input type="hidden" name="_subject" value="New Client Query Popup - Curafy Digitech">
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_captcha" value="false">
